@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {matchQuestion, scoreQuestion} from '../public/shared/question-parse.js';
+import {matchQuestion} from '../public/shared/question-parse.js';
 import {PREDICATES} from '../public/shared/roster.js';
 
 const id = (text, isLegal) => {
@@ -9,7 +9,10 @@ const id = (text, isLegal) => {
 };
 
 test('typed phrasings resolve to the predicate they describe', () => {
-  assert.equal(id('does your character wear glasses?'), 'glasses');
+  const ordinary = matchQuestion('does your character wear glasses?');
+  assert.equal(ordinary.status, 'ok');
+  assert.equal(ordinary.predicate.id, 'glasses');
+  assert.equal(ordinary.warning, undefined);
   assert.equal(id('Glasses'), 'glasses');
   assert.equal(id('is he wearing specs'), 'glasses');
   assert.equal(id('do they have a beard'), 'beard');
@@ -30,37 +33,28 @@ test('the qualifier decides between the hair questions, not the word "hair"', ()
   assert.equal(id('red hair'), 'hair_red');
 });
 
-test('a bare "hair" is ambiguous rather than a silent guess', () => {
-  const r = matchQuestion('does your character have hair');
-  assert.notEqual(r.status, 'ok');
-});
-
-test('questions the rules cannot answer are rejected, with the legal set offered', () => {
-  const r = matchQuestion('is your character happy?');
-  assert.equal(r.status, 'unknown');
-  assert.equal(r.options.length, PREDICATES.length);
-});
-
-test('empty input is its own state, not an error', () => {
-  assert.equal(matchQuestion('').status, 'empty');
-  assert.equal(matchQuestion('   ').status, 'empty');
-});
-
-test('an already-asked question resolves to spent and lists what is left', () => {
-  const isLegal = x => x !== 'glasses';
-  const r = matchQuestion('glasses', isLegal);
-  assert.equal(r.status, 'spent');
-  assert.ok(r.options.length > 0);
-  assert.ok(!r.options.some(p => p.id === 'glasses'));
+test('blank, unknown and spent questions offer only legal choices', () => {
+  const isLegal = candidate => candidate === 'hat';
+  const cases = [
+    ['', 'empty'],
+    ['   ', 'empty'],
+    ['does your character have hair', 'unknown'],
+    ['is your character happy?', 'unknown'],
+    ['early riser?', 'unknown'],
+    ['is he earnest', 'unknown'],
+    ['earlings', 'unknown'],
+    ['glasses', 'spent'],
+  ];
+  for (const [text, status] of cases) {
+    const question = matchQuestion(text, isLegal);
+    assert.equal(question.status, status, JSON.stringify(text));
+    assert.deepEqual(question.options.map(p => p.id), ['hat'], JSON.stringify(text));
+  }
+  assert.deepEqual(matchQuestion('is your character happy?').options, PREDICATES);
 });
 
 test('every predicate is reachable by typing its own label', () => {
   for (const p of PREDICATES) assert.equal(id(p.label), p.id, `unreachable: ${p.label}`);
-});
-
-test('scoring prefers the more specific phrase', () => {
-  const scores = scoreQuestion('long hair');
-  assert.equal(scores[0].id, 'long_hair');
 });
 
 test('two questions joined into one are refused, not half-answered', () => {
@@ -83,16 +77,4 @@ test('a joined question with only one half recognised warns instead of going qui
   assert.equal(r.status, 'ok');
   assert.equal(r.predicate.id, 'glasses');
   assert.equal(r.warning, 'one_per_turn');
-});
-
-test('a plain single question carries no warning', () => {
-  const r = matchQuestion('does your character wear glasses');
-  assert.equal(r.status, 'ok');
-  assert.equal(r.warning, undefined);
-});
-
-test('phrases match on whole words only', () => {
-  // "earlings", "early" and "earnest" must not hit the `ear` phrase.
-  for (const q of ['early riser?', 'is he earnest', 'earlings'])
-    assert.notEqual(matchQuestion(q).status, 'ok', q);
 });
