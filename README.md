@@ -19,7 +19,7 @@
 ![Play: noul-who.jevplay.games](https://img.shields.io/badge/Play-noul--who.jevplay.games-F386A1?style=flat-square&labelColor=1E1E1E)
 ![Status: pre-cutover](https://img.shields.io/badge/Status-pre--cutover-E551BA?style=flat-square&labelColor=1E1E1E)
 ![Node: 22.13+](https://img.shields.io/badge/Node-22.13%2B-F386A1?style=flat-square&labelColor=1E1E1E)
-![License: MIT](https://img.shields.io/badge/License-MIT-F386A1?style=flat-square&labelColor=1E1E1E)
+![License: MIT](https://img.shields.io/badge/License-MIT-DEDEDE?style=flat-square&labelColor=1E1E1E)
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Turn on Jev and Discord](#turn-on-actual-jev-and-discord) · [What is implemented](#what-is-implemented) · [Analytics](#analytics-entry-points) · [Validation](#included-validation-evidence) · [Benchmarks](#run-live-benchmarks-deliberately) · [Browser tests](#browser-tests) · [Repository layout](#repository-layout) · [Contributing](#contributing)
 
