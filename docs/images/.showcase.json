@@ -1,0 +1,137 @@
+{
+ "evidence": {
+  "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+  "inputs": {
+   "description": "Guess Who, human vs Jev: a server-authoritative deduction game with 24 original SVG portraits and analytics.",
+   "icon_sha256": "0889e0e04396b5765e4f33500593caeae5abc93ad254bffb5d6f02234fdc297d",
+   "language": "JavaScript",
+   "license": "MIT",
+   "override_sha256": null,
+   "owner": "jevplay-games",
+   "repo": "jev-guess-who",
+   "topics": [
+    "browser-game",
+    "cloudflare-workers",
+    "guess-who",
+    "javascript",
+    "jev",
+    "typesafe"
+   ],
+   "type": "game",
+   "visibility": "public"
+  },
+  "missing": [
+   "generation:docs/images/banner.png",
+   "generation:docs/images/card.svg",
+   "staged:docs/images/banner.png",
+   "staged:docs/images/card.svg"
+  ],
+  "outputs": {
+   "README.md": {
+    "sha256": "1f36fe215b8531b5a21697c8f1689a1b49eb5656c41a285ce3f68f505feedb14"
+   },
+   "assets/banner.png": {
+    "sha256": "7cb0bcbb4bb5b00b19f6cd7ed1b6a27e1ff26345a5f96d88110fd20140d8dafb"
+   },
+   "docs/images/banner.png": {
+    "sha256": "5f973bd22f4be77bc5ae114fdcea0454a5d7f30ea854be33e94d87795f09f0ff"
+   },
+   "docs/images/card.svg": {
+    "sha256": "9df79dfcc5759cc2e19325aa48d415e203aa999b518a72db7b3165f314cdb0eb"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 42414,
+   "chips": [
+    {
+     "box": [
+      520,
+      257.9,
+      99.5,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Node.js"
+    },
+    {
+     "box": [
+      631.5,
+      257.9,
+      122.8,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Runbooks"
+    },
+    {
+     "box": [
+      766.3,
+      257.9,
+      80.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Tests"
+    }
+   ],
+   "fingerprint": "7668cd660fb0ffb35ee583dc4ba5048fff031ab221ca3dc2473d88cebccfe7ad",
+   "icon_source": "family-wordmark",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1380948237,
+   "scale": 1,
+   "sha256": "5f973bd22f4be77bc5ae114fdcea0454a5d7f30ea854be33e94d87795f09f0ff",
+   "staged_description": {
+    "live_description_sha256": "8056f436b6f456c46975115697c0051c8e22b1ed8e9e0994a2aed061aa68e6ed",
+    "sha256": "803d01fc382af17fa55b317f0e5f6215c308f322b7213eef803cb7cea843c7ab",
+    "text": "Noul Who: play a browser character deduction game against Jev at jevplay.games."
+   }
+  },
+  "card.svg": {
+   "bytes": 15163,
+   "fingerprint": "71aa3317ac6e21444132322afa2fccc32342e6af1732feaa0d20aaf6c069442b",
+   "repository_id": 1380948237,
+   "sha256": "9df79dfcc5759cc2e19325aa48d415e203aa999b518a72db7b3165f314cdb0eb",
+   "staged_description": {
+    "live_description_sha256": "8056f436b6f456c46975115697c0051c8e22b1ed8e9e0994a2aed061aa68e6ed",
+    "sha256": "803d01fc382af17fa55b317f0e5f6215c308f322b7213eef803cb7cea843c7ab",
+    "text": "Noul Who: play a browser character deduction game against Jev at jevplay.games."
+   }
+  }
+ },
+ "provenance": {
+  "fingerprint": "64ec69f0c3dab13af0f79ee84e7e0e0feca44ed158a216bd035a9c7497f2a00c",
+  "first_run_at": "2026-12-03T01:59:41Z",
+  "last_changed_at": "2026-12-03T02:01:20Z",
+  "last_run_at": "2026-12-03T02:01:20Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 2,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "assets/banner.png",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "jevplay-games/jev-guess-who",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
