@@ -17,7 +17,7 @@ let bearer=null; // set only inside a Discord Activity, where cookies are not se
 let me=null,current=null,busy=false,offline=false,offlineMatch=null,analyticsData=null,lastPending=null,leaderboardCursor=null;
 let exportedOffline=new Set();
 function notice(message=''){ $('notice').textContent=message;$('notice').hidden=!message; }
-const readable={discord_required:'Sign in with Discord to use this feature.',jev_not_configured:'The Jev API key is not configured. Choose Practice to play the local opponent.',active_ranked_match:'Finish or resume your existing ranked match first.',fresh_discord_context_required:'Launch /play-jev from the relevant Discord channel to establish fresh context.',csrf_rejected:'Your session changed. Use Refresh / reconnect.',stale_revision:'The match changed in another request or tab. Use Refresh / reconnect.',rate_limit:'Request limit reached. Retry after the cooldown.',session_required:'Your session expired. Use Refresh / reconnect.',discord_not_configured:'Discord credentials have not been configured by the host.'};
+const readable={discord_required:'Sign in with Discord to use this feature.',jev_not_configured:'The Jev API key is not configured. Choose Practice to play the local opponent.',active_ranked_match:'Finish or resume your existing ranked match first.',fresh_discord_context_required:'Launch /play-jev from the relevant Discord channel to establish fresh context.',csrf_rejected:'Your session changed. Use Refresh / reconnect.',stale_revision:'The match changed in another request or tab. Use Refresh / reconnect.',rate_limit:'Request limit reached. Retry after the cooldown.',session_required:'Your session expired. Use Refresh / reconnect.',discord_not_configured:'Discord credentials have not been configured by the host.',internal_error:'The server had a problem.'};
 async function api(url,{method='GET',body}={}) {
   const response=await fetch(url,{method,credentials:'same-origin',headers:{...(bearer?{Authorization:`Bearer ${bearer}`}:{}),...(method==='POST'?{'Content-Type':'application/json','X-CSRF-Token':me?.csrf||''}:{})},...(body?{body:JSON.stringify(body)}:{})});
   let data;try{data=await response.json();}catch{throw Error('The server returned an unreadable response.');}
@@ -223,15 +223,23 @@ $('new-game').addEventListener('click',()=>guarded(startGame));
 /* Auto-start: the board is playable as soon as the page is, with no click.
    Returns early if a game is already live, because initialize() has just
    resumed any active match -- so a reload rejoins rather than opening a second
-   one, and the ranked guard above still applies.
-   Ranked needs a signed-in Discord account AND hosted Jev; anything less falls
-   back to casual, or to practice offline, so an auto-started game is never
-   relabeled as Jev and never claims a rank the player could not claim by hand. */
+   one. A match that ended or expired while the player was away does not count.
+   It always opens practice: loading a page must never call the paid Jev provider
+   (an opponent-first casual match would) or open a ranked match, which counts as
+   a loss when it expires. Casual and ranked start only from New game.
+   If the server refuses to open a match, the same practice runs in this browser.
+   A failure that may have created one (no answer, or a 5xx) is not covered up:
+   Refresh / reconnect finds out and resumes it. */
 async function autoStart(){
-  if(current&&current.phase!=='complete')return;
-  if(!offline)$('mode').value=me?.user&&me?.jevConfigured?'ranked':me?.jevConfigured?'casual':'practice';
-  await guarded(startGame);
+  if(busy||current?.phase==='active')return;
+  current=null;$('mode').value='practice';let failure=null;
+  await guarded(()=>startGame().catch(error=>{failure=error;throw error;}));
+  if(current)return;
+  if(!(failure?.status<500)){notice('The match may have started, but the server did not confirm it. Use Refresh / reconnect.');return;}
+  goOffline();await guarded(startGame);
+  notice(`The server could not start a match. ${$('notice').textContent} Reload to reconnect.`);
 }
+function goOffline(){offline=true;$('login').disabled=true;$('mode').value='practice';$('mode').disabled=true;}
 $('resume').addEventListener('click',()=>guarded(async()=>{
   if(offline){await progressOpponent();return;}
   me=await api('/api/me');
@@ -329,26 +337,34 @@ async function initialize(){
   $('analysis-toggle').checked=setting('analysis','true')==='true';$('text-mode').checked=setting('text-mode','false')==='true';renderBoard();
   const launch=new URLSearchParams(location.hash.slice(1)).get('launch');
   if(launch){try{sessionStorage.setItem('gw:launch',launch);}catch{}history.replaceState(null,'',location.pathname);}
+  const messages=[]; // shown after the start, because every guarded action clears the notice
   if(new URLSearchParams(location.search).has('frame_id')){
     try{bearer=(await (await import('/activity.js')).signInWithDiscord(api)).token;}
-    catch(error){notice(`Could not sign in through Discord. ${error.message}`);}
+    catch(error){messages.push(`Could not sign in through Discord. ${error.message}`);}
   }
   try{
     me=await api('/api/me');$('identity').textContent=me.user?.name||'Guest';$('login').hidden=!!me.user;$('logout').hidden=!me.user;
     if(!me.discordConfigured)$('login').textContent='Discord setup required';
-    if(me.jevConfigured)$('mode').value='casual';
-    else{const casual=$('mode').querySelector('option[value=casual]');if(casual)casual.textContent='Casual · no Jev key';}
+    if(!me.jevConfigured){const casual=$('mode').querySelector('option[value=casual]');if(casual)casual.textContent='Casual · no Jev key';}
     let token;try{token=sessionStorage.getItem('gw:launch');}catch{}
-    if(token&&me.user){try{await api('/api/context/redeem',{method:'POST',body:{token}});notice('Discord community context verified.');}finally{sessionStorage.removeItem('gw:launch');}}
-    else if(token)notice('Sign in with the Discord account that launched this game to verify community context.');
-    if(me.activeMatchId){current=await api(`/api/games/${me.activeMatchId}`);$('difficulty').value=current.config.difficulty;render();await guarded(progressOpponent);}
+    // A used or expired launch link must not stop the active match below from resuming.
+    if(token&&me.user){try{await api('/api/context/redeem',{method:'POST',body:{token}});messages.push('Discord community context verified.');}catch(error){messages.push(error.message);}finally{sessionStorage.removeItem('gw:launch');}}
+    else if(token)messages.push('Sign in with the Discord account that launched this game to verify community context.');
+    if(me.activeMatchId){
+      try{current=await api(`/api/games/${me.activeMatchId}`);}
+      catch(error){
+        // Starting anything here would hide a match that still exists, so the player retries it instead.
+        if(error.status!==404){notice([...messages,'Your match in progress could not be loaded. Use Refresh / reconnect.'].join(' '));return;}
+      }
+      if(current){$('difficulty').value=current.config.difficulty;$('mode').value=current.mode;render();await guarded(progressOpponent);}
+    }
   }catch(error){
-    // An HTTP authorization/service error is not permission to relabel an existing ranked game.
-    if(error.status){notice(error.message);await autoStart();return;}
-    offline=true;$('login').disabled=true;$('mode').value='practice';$('mode').disabled=true;
-    notice('Offline practice with a local heuristic. No official results can be submitted.');
+    // No session, so nothing is sent to the server: practice here, and any match saved there resumes on a later load.
+    if(error.status)messages.push(`${error.message} Reload to reconnect; a match saved on the server is unchanged.`);
+    goOffline();
   }
   // Outside the try: a server that is down must still leave a playable board.
   await autoStart();
+  if(messages.length)notice([...messages,$('notice').textContent].filter(Boolean).join(' '));
 }
 initialize();

@@ -1,8 +1,8 @@
 {
-  "syntaxModules": 42,
+  "syntaxModules": 44,
   "rosterValid": true,
-  "publicGzipBytes": 128836,
-  "publicJavaScriptGzipBytes": 29529,
+  "publicGzipBytes": 129432,
+  "publicJavaScriptGzipBytes": 30125,
   "budgets": {
     "javaScript": 60000,
     "allPublicAssets": 150000
@@ -10,8 +10,8 @@
   "assets": [
     {
       "path": "public/activity.js",
-      "bytes": 768,
-      "gzipBytes": 440
+      "bytes": 1114,
+      "gzipBytes": 616
     },
     {
       "path": "public/art/card-back.svg",
@@ -95,8 +95,8 @@
     },
     {
       "path": "public/game.js",
-      "bytes": 35240,
-      "gzipBytes": 12255
+      "bytes": 36478,
+      "gzipBytes": 12675
     },
     {
       "path": "public/index.html",

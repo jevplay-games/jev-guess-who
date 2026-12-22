@@ -42,8 +42,9 @@ export async function handle(request,env) {
       await store.quota(`mutation:${session.token_hash}`,60,60000);
     }
     if(path==='/api/me'&&method==='GET') {
-      const condition=session.user_id?'user_id=?':'owner_session_hash=?',owner=session.user_id||session.token_hash;
-      const active=await store.one(`SELECT id FROM matches WHERE ${condition} AND status='active' ORDER BY created_at DESC LIMIT 1`,owner);
+      // Sign-in carries a browser's guest matches over by session, without a user id, so both owners are searched.
+      // An active ranked match comes first: hidden behind a newer casual one, it would expire into a loss.
+      const active=await store.one(`SELECT id FROM matches WHERE (user_id=? OR (user_id IS NULL AND owner_session_hash=?)) AND status='active' ORDER BY mode='ranked' DESC,created_at DESC LIMIT 1`,session.user_id??null,session.token_hash);
       return json({user:session.user?{id:session.user.discord_id,name:session.user.display_name}:null,csrf:session.csrf,
         discordConfigured:!!(env.DISCORD_CLIENT_ID&&env.DISCORD_CLIENT_SECRET),jevConfigured:!!env.TYPESAFE_API_KEY,
         context:session.context?.expiresAt>Date.now()?session.context:null,activeMatchId:active?.id??null},200,headers);

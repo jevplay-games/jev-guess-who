@@ -31,7 +31,7 @@ cd jev-noul-who
 npm start
 ```
 
-Open `http://localhost:8787` in your browser. Choose **Practice · local opponent**, then **New game**. This is explicitly labeled a deterministic local heuristic, not Jev.
+Open `http://localhost:8787` in your browser. A **Practice · local opponent** match starts by itself. This is explicitly labeled a deterministic local heuristic, not Jev.
 
 No `npm install` is needed for the local runtime or unit/API tests.
 
