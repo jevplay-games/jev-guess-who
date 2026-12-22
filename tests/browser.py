@@ -85,14 +85,18 @@ def run():
         assert page.locator('#board .character').count() == 24
         checks.append('24 character cards rendered')
         page.locator('#new-game').click()
-        page.wait_for_function("document.querySelector('#ask').disabled === false", timeout=30000)
+        page.wait_for_function("document.querySelector('#question').disabled === false", timeout=30000)
         assert 'local' in page.locator('#opponent-source').inner_text().lower()
         checks.append('local opponent is explicitly labeled')
         assert page.locator('#secret img').get_attribute('alt')
         checks.append('own secret has full accessible trait description')
         page.screenshot(path=str(REPORTS / 'desktop-game.png'), full_page=True)
-        page.locator('#ask').click()
+        # Ask stays disabled until the box holds a question the rules can answer, and the box is emptied after each question.
+        page.locator('#question').fill(page.locator('#question-options option').first.get_attribute('value'))
         page.wait_for_function("document.querySelector('#ask').disabled === false", timeout=30000)
+        page.locator('#ask').click()
+        page.wait_for_function("document.querySelectorAll('.history-entry').length >= 2 && document.querySelector('#question').disabled === false", timeout=30000)
+        assert page.locator('#question').input_value() == ''
         assert page.locator('.history-entry').count() >= 2
         checks.append('human question, automatic elimination and opponent response')
         page.locator('#text-mode').check()

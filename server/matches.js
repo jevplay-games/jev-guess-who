@@ -168,7 +168,7 @@ export async function leaderboard(store,session,params,env) {
   ), stats AS (SELECT *,wins*1.0/games AS p,3.8416/games AS z2n FROM grouped),
   ranked AS (SELECT *,((p+z2n/2)-1.96*sqrt(p*(1-p)/games+3.8416/(4.0*games*games)))/(1+z2n) AS ranking_value FROM stats)`;
   const entries=await store.all(`${cte} SELECT user_id,display_name,games,wins,ranking_value FROM ranked ORDER BY (games>=20) DESC,ranking_value DESC,wins DESC,user_id ASC LIMIT 51 OFFSET ?`,...args,offset);
-  const more=entries.length>50,visible=entries.slice(0,50).map((e,i)=>({...e,rank:e.games>=20?offset+i+1:null,losses:e.games-e.wins,winRate:e.wins/e.games,provisional:e.games<20,winInterval:wilson(e.wins,e.games)}));
+  const more=entries.length>50,visible=entries.slice(0,50).map(({user_id,...e},i)=>({...e,isYou:user_id===session.user_id,rank:e.games>=20?offset+i+1:null,losses:e.games-e.wins,winRate:e.wins/e.games,provisional:e.games<20,winInterval:wilson(e.wins,e.games)}));
   const nextCursor=more?await sign({kind:'leaderboard',filter,cutoff,offset:offset+50,expiresAt:now+300000},env.LAUNCH_SIGNING_KEY):null;
   return {scope,period,difficulty,leagueId,season:period==='week'?season:null,minimumGames:20,entries:visible,nextCursor,cutoff};
 }

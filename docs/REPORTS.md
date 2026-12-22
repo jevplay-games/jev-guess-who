@@ -10,7 +10,7 @@ Reports reads what matches already store. It adds no table, column, model call o
 | World | `results`, newest 2,000 | Player names and per-match summaries | Any session, like the world leaderboard |
 | Discord server, channel | The same, limited to the session's verified launch context | The same | Signed in, with a fresh `/play-jev` launch |
 
-Shared scopes return no match, turn, account, server or channel id. A player is named by display name and a keyed code that works only as a Reports filter. When one player is selected there is no trend, so their playing days are not shown. Blocked accounts are left out. Practice, casual and fallback matches never reach shared scopes.
+Shared scopes return no match, turn, account, server or channel id. A player is named by display name and a keyed code. The code is made for one scope and place, works only as a Reports filter there, and cannot be turned back into an account or match. When one player is selected there is no trend, so their playing days are not shown. Blocked accounts are left out. Practice, casual and fallback matches never reach shared scopes.
 
 ## Measures
 
@@ -25,7 +25,7 @@ A value that was not stored reads "Not recorded" or a dash, never zero.
 
 ## Jev log
 
-`GET /api/reports/matches/:id/log` rebuilds each opponent turn from the stored events. It uses only the answers known at that turn. The question text is shown only when a request rebuilt from the stored turn has the same SHA-256 as the one that was sent. Turns stored before a field existed list it under "Not recorded". From this version, a decision also stores `providerChoice`, Jev's raw pick, which older turns lack; it matters only when two options tie.
+`GET /api/reports/matches/:id/log` rebuilds each opponent turn from the stored events. It uses only the answers known at that turn. The question text is shown only when a request rebuilt from the stored turn has the same SHA-256 as the one that was sent. Turns stored before a field existed list it under "Not recorded". From this version, a decision also stores `providerChoice`, Jev's raw pick, which older turns lack. It matters only when options tie for the top probability; otherwise the pick is known.
 
 ## Jagged files
 

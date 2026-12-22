@@ -62,7 +62,7 @@ History includes structured decision evidence, not hidden chain-of-thought. Cand
 
 Community IDs are derived from the authenticated session's unexpired signed launch context. Supplying editable guild/channel query parameters does not change scope. A cursor is signed, expires after five minutes, binds scope/league/week/community, and fixes the result-ID cutoff so subsequent pages do not mix newly inserted results.
 
-Qualified users have at least 20 games. Provisional users follow qualified entries. Ranking uses Wilson lower bound, then wins, then stable user ID. UI speed is not a ranking criterion. Display names are data, never HTML.
+Qualified users have at least 20 games. Provisional users follow qualified entries. Ranking uses Wilson lower bound, then wins, then stable user ID. UI speed is not a ranking criterion. Display names are data, never HTML. Entries carry `isYou` and no Discord account id.
 
 ## Analytics coverage
 

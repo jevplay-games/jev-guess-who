@@ -6,6 +6,7 @@ class FakeElement {
   append(...nodes){this.children.push(...nodes);}
   replaceChildren(...nodes){this.children=nodes;}
   setAttribute(name,value){this.attributes[name]=value;}
+  removeAttribute(name){delete this.attributes[name];}
   addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);}
   querySelectorAll(selector){return this.children.filter(n=>n.tagName===selector.toUpperCase());}
   querySelector(){return null;}

@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "project": "jev-noul-who",
-  "generatedAt": "2026-12-22T19:11:28.531666+00:00",
+  "generatedAt": "2026-12-22T19:16:15.389638+00:00",
   "excluded": [
     "local SQLite databases",
     "runtime sessions/data",
@@ -208,8 +208,8 @@
     },
     {
       "path": "docs/API.md",
-      "bytes": 6782,
-      "sha256": "d7dc22f04a8a7271f7df742ba03297ce40780af75501045edd9d79fcb3fed1b0"
+      "bytes": 6831,
+      "sha256": "0cbcb18115c1de5f9ab79fc6434fe531050070f1ba33bd5347f5b75a0d9a37e8"
     },
     {
       "path": "docs/DEPLOYMENT.md",
@@ -223,8 +223,8 @@
     },
     {
       "path": "docs/REPORTS.md",
-      "bytes": 3783,
-      "sha256": "df7824c86d6f3ac677eca26584ced1bc50746e819bca50728a9e224d84f9385d"
+      "bytes": 3928,
+      "sha256": "82c49f8040829128b4ab563e465faf7af2f6da383540ee8507b614b02e15adfb"
     },
     {
       "path": "docs/SECURITY.md",
@@ -478,13 +478,13 @@
     },
     {
       "path": "public/reports.css",
-      "bytes": 3739,
-      "sha256": "243fd3c8521d885306bc071958b3040ee0fa7bbf435e120b845da299a1e1da6e"
+      "bytes": 4045,
+      "sha256": "c14ca52d1cd88e408b3d3915273115384a9421e848b385cc53a14a9d33791bd4"
     },
     {
       "path": "public/reports.js",
-      "bytes": 25249,
-      "sha256": "3c56cbcef67d67e08f670e081014e5128399d272dda9e646d5a8b75db3c167c5"
+      "bytes": 25254,
+      "sha256": "8d51c7bbb8f56b8aa822d31f978ef4a21b67012dab9d52e6588b30ea148da5fa"
     },
     {
       "path": "public/shared/analytics.js",
@@ -538,8 +538,8 @@
     },
     {
       "path": "reports/VALIDATION.md",
-      "bytes": 12861,
-      "sha256": "bc74ac7c67760f9bdb66fe2ea1ee1941b13783b53ead8ceb3ce42141950514f6"
+      "bytes": 13190,
+      "sha256": "357d43d1d113f39cee20291dc418a6346d79d239261da0c298719b2f751b1eea"
     },
     {
       "path": "reports/benchmark-run.log",
@@ -644,17 +644,17 @@
     {
       "path": "reports/static-check.log",
       "bytes": 456,
-      "sha256": "77619be3f2d7539efa25e28977e9a9d3ae43d93083013eaf8fdf1eecac7657dd"
+      "sha256": "2e5b5da698ef3f759069306e79ae5580c68087befeff03fa0b46adb445c4bba4"
     },
     {
       "path": "reports/static-checks.json",
       "bytes": 6031,
-      "sha256": "02ab9f703418e9f2e479554ad5f6d0e6a8216fd720de00e3acca414c19649b53"
+      "sha256": "9bbf1dc6a280cd76da5111bdf11d82e8b6e3e0a75a902d2fe215cb6716ff9cbf"
     },
     {
       "path": "reports/unit-tests.tap",
       "bytes": 29371,
-      "sha256": "7d404e3b755e462229209a35b753f59c4f2ea7b3bb0bdb652f7d2f0d0b88e7aa"
+      "sha256": "a21b9936c8572e986b229e104465b165700f42515635b6dc6cf0161fb1e35a48"
     },
     {
       "path": "reports/validation.json",
@@ -723,8 +723,8 @@
     },
     {
       "path": "server/matches.js",
-      "bytes": 17079,
-      "sha256": "7f8bb9baf28be12862c12c93d60812d270e2685e66a7cec3849666ece4c03e5c"
+      "bytes": 17124,
+      "sha256": "8612b1101f809bbed902eaa6053cb2e8eadefbf59c06caf20fcccb320d1ae155"
     },
     {
       "path": "server/report-people.js",
@@ -733,8 +733,8 @@
     },
     {
       "path": "server/reports.js",
-      "bytes": 16077,
-      "sha256": "52b045ab373f88acddeca30daacdcc679c596939ecd2d83a3fa5b37eca1339dc"
+      "bytes": 16185,
+      "sha256": "dba64a927c2d5b6acd81341881341acae01f19008e701abf04e4126ac6517582"
     },
     {
       "path": "server/security.js",
@@ -763,13 +763,13 @@
     },
     {
       "path": "tests/browser-stub.mjs",
-      "bytes": 3302,
-      "sha256": "64b75b1cb610478baa8bf1465f75bd2c5cbd0727e5dbdabfac7e983ba1c38094"
+      "bytes": 3357,
+      "sha256": "2842e23e2206a17b2c3872eddcd680393eda0ced001eb70d464d74128899c334"
     },
     {
       "path": "tests/browser.py",
-      "bytes": 8289,
-      "sha256": "c4dbc8e91b0444e0054af5019c8e083068a16695b107fd3c0771ae26eea1e5e9"
+      "bytes": 8754,
+      "sha256": "7dc4be9dd376c2eb5e53ce8d8a748de74062a710ac50d986d193e1024f5cc1c6"
     },
     {
       "path": "tests/fixtures/gen-legacy-in-progress.mjs",
@@ -828,8 +828,8 @@
     },
     {
       "path": "tests/reports.test.mjs",
-      "bytes": 23856,
-      "sha256": "d4c026e1db0f0c4597f9dd5c554e961a5f697c054bec8cf8393546659dadae2a"
+      "bytes": 24844,
+      "sha256": "636218502c6000a182fd9b589ef2a95d521c49761f99293db539c82ff02151a1"
     },
     {
       "path": "tests/rules.test.mjs",

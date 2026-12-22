@@ -1,8 +1,8 @@
 {
   "syntaxModules": 51,
   "rosterValid": true,
-  "publicGzipBytes": 149666,
-  "publicJavaScriptGzipBytes": 48911,
+  "publicGzipBytes": 149749,
+  "publicJavaScriptGzipBytes": 48939,
   "budgets": {
     "javaScript": 60000,
     "allPublicAssets": 150000
@@ -230,13 +230,13 @@
     },
     {
       "path": "public/reports.css",
-      "bytes": 3739,
-      "gzipBytes": 1171
+      "bytes": 4045,
+      "gzipBytes": 1226
     },
     {
       "path": "public/reports.js",
-      "bytes": 25249,
-      "gzipBytes": 8974
+      "bytes": 25254,
+      "gzipBytes": 9002
     },
     {
       "path": "public/shared/analytics.js",

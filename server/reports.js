@@ -42,8 +42,8 @@ async function communityReport(store,session,params,filter,scope,env){
   const from=`FROM results r JOIN users u ON u.discord_id=r.user_id WHERE ${where.join(' AND ')}`;
   const rows=await store.all(`SELECT r.id,r.user_id,u.display_name,r.league_id,r.difficulty,r.outcome,r.reason,r.created_at,r.finished_at,r.metrics_json ${from} ORDER BY r.id DESC LIMIT ?`,...args,COMMUNITY+1);
   const stored=Number((await store.one(`SELECT count(*) AS n ${from}`,...args)).n),partial=rows.length>COMMUNITY;if(partial)rows.pop();
-  // A keyed code names a player inside Reports. The Discord account id never leaves the server.
-  const keys=new Map();for(const r of rows)if(!keys.has(r.user_id))keys.set(r.user_id,(await sha256(`report-player|${env.RATE_LIMIT_HASH_KEY}|${r.user_id}`)).slice(0,16));
+  // A keyed code names a player inside this one scope and place, and works nowhere else. The Discord account id never leaves the server.
+  const place=JSON.stringify([scope,...args]),keys=new Map();for(const r of rows)if(!keys.has(r.user_id))keys.set(r.user_id,(await sha256(`report-player|${env.RATE_LIMIT_HASH_KEY}|${place}|${r.user_id}`)).slice(0,16));
   delete filter.mode;delete filter.source;delete filter.place;
   // The result columns are the verified record; the stored summary only adds measures, and old ones may lack some.
   const entries=rows.map(r=>({report:{...JSON.parse(r.metrics_json),matchId:`result-${r.id}`,phase:'finished',mode:'ranked',source:'jev',eligible:true,difficulty:r.difficulty,leagueId:r.league_id,winner:r.outcome==='win'?'human':'jev',reason:r.reason,createdAt:r.created_at,finishedAt:r.finished_at,durationMs:r.finished_at-r.created_at},place:'server',player:{key:keys.get(r.user_id),name:r.display_name,isYou:r.user_id===session.user_id}}));
@@ -68,23 +68,24 @@ export async function jevTurns(match){
     const view={rulesVersion:match.state.rulesVersion,rosterVersion:match.state.rosterVersion,myMask:before.jev,opponentMask:before.human,questionsAsked:{me:askedBefore.jev,opponent:askedBefore[other]}};
     const legal=legalForMask(before.jev),offered=recorded??[...questionCandidates(before.jev),...legal.filter(a=>a.type==='guess').map(a=>({id:actionId(a),action:a,guessWinProbability:1/count(before.jev)}))];
     const model=code(d.model),payload=recorded&&model?requestPayload(view,recorded,match.config.difficulty,model):null;
-    const matches=payload&&code(d.inputHash)?await sha256(canonical(payload))===d.inputHash:null;
+    const sent=source==='jev'||source==='fallback'&&d.attempts?.length!==0;
+    const matches=sent&&payload&&code(d.inputHash)?await sha256(canonical(payload))===d.inputHash:null;
     if(!event.decision)missing.push('No decision record was stored for this turn.');
     if(!recorded)missing.push('The list of options was not stored. The legal actions shown are worked out again from the rules.');
-    if(source!=='local'&&!code(d.promptVersion))missing.push('The prompt version was not stored.');
+    if(sent&&!code(d.promptVersion))missing.push('The prompt version was not stored.');
     if(recorded&&matches===false)missing.push('The stored request fingerprint does not match the current question text, so the question is not shown.');
-    if(recorded&&matches===null)missing.push('No request fingerprint was stored, so the question text cannot be confirmed.');
+    if(sent&&recorded&&matches===null)missing.push('No request fingerprint was stored, so the question text cannot be confirmed.');
     const top=d.probabilities?Math.max(...Object.values(d.probabilities).filter(finite)):null,ties=top===null?0:Object.values(d.probabilities).filter(p=>p===top).length;
-    if(source==='jev'){if(!d.probabilities)missing.push('Jev’s probabilities were not stored.');if(!finite(d.confidence))missing.push('Jev’s confidence was not stored.');if(!d.providerChoice)missing.push(ties>1?`Jev’s raw pick was not stored. ${ties} options tied for the top probability, and the game takes the first one by id.`:'Jev’s raw pick was not stored; it is the option with the top probability.');}
+    if(source==='jev'){if(!d.probabilities)missing.push('Jev’s probabilities were not stored.');if(!finite(d.confidence))missing.push('Jev’s confidence was not stored.');if(!d.providerChoice&&ties>1)missing.push(`Jev’s raw pick was not stored. ${ties} options tied for the top probability, and the game takes the first one by id.`);}
     if(!Array.isArray(d.attempts)&&source!=='local')missing.push('Request attempts were not stored.');
     const quality=evidenceQuality(d),proposed=source==='jev'?code(d.providerChoice)??code(d.actionId):null,shape=decisionDistribution(d.probabilities);
     turns.push({turn:event.sequence,at:event.timestamp??null,source,sourceName:SOURCE_NAMES[source]??'Not recorded',model,promptVersion:code(d.promptVersion),policyVersion:code(d.policyVersion),requestHash:code(d.inputHash),
       position:{summary:[['Characters Jev still considered',count(before.jev)],['Characters the player still considered',count(before.human)],['Questions asked by Jev',askedBefore.jev],['Questions asked by the player',askedBefore.human]],
         remaining:ids(before.jev).map(id=>`${id} ${character(id).name}`),history:history.slice(),view},
-      question:matches?{id:'action',type:'choice',rules:payload.state.rules,instructions:payload.questions.action.instructions,criteria:match.config.difficulty==='easy'?'Each option carried only its question text.':'Each option carried the measures shown in the option table.'}:null,requestMatches:matches,
+      asked:sent,question:matches?{id:'action',type:'choice',rules:payload.state.rules,instructions:payload.questions.action.instructions,criteria:match.config.difficulty==='easy'?'Each option carried only its question text.':'Each option carried the measures shown in the option table.'}:null,requestMatches:matches,
       optionsFrom:recorded?'recorded':'rules',options:offered.map((c,i)=>optionOf(c,i+1,{...d,actionId:actionId(event.action)})),
       otherLegal:recorded?legal.filter(a=>!recorded.some(c=>c.id===actionId(a))).map(a=>({id:actionId(a),label:describeAction(a)})):[],freeEntry:null,
-      proposal:proposed?{id:proposed,label:describeAction(offered.find(c=>c.id===proposed)?.action??event.action),exact:!!d.providerChoice}:null,applied:{id:actionId(event.action),label:describeAction(event.action)},
+      proposal:proposed?{id:proposed,label:describeAction(offered.find(c=>c.id===proposed)?.action??event.action),exact:!!d.providerChoice||ties===1}:null,applied:{id:actionId(event.action),label:describeAction(event.action)},
       override:proposed?proposed!==actionId(event.action):null,ties,confidence:number(d.confidence),margin:number(shape.topMargin),entropy:number(shape.normalizedEntropy),quality,
       timing:{totalMs:number(d.latencyMs),buildMs:number(d.buildMs),requestBytes:number(d.requestBytes),attempts:Array.isArray(d.attempts)?d.attempts.map((a,i)=>({attempt:i+1,status:number(a.status),latencyMs:number(a.latencyMs),error:code(a.error),detail:code(a.detail),inputTokens:number(a.usage?.input_tokens),outputTokens:number(a.usage?.output_tokens)})):null},
       search:d.search?{completedDepth:number(d.search.completedDepth),nodes:number(d.search.nodes),nodeBudget:number(d.search.nodeBudget)}:null,

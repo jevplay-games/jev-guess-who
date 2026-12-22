@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 import {setup,userSession,providerMock} from './helpers.mjs';
 import {openPage,textOf,press,walk} from './browser-stub.mjs';
 import {handle} from '../server/app.js';
-import {createMatch,humanAction,advance,verifyMatch} from '../server/matches.js';
+import {createMatch,humanAction,advance,verifyMatch,leaderboard} from '../server/matches.js';
 import {report,matchLog,evidence} from '../server/reports.js';
 import {cleanReason} from '../server/report-people.js';
 import {balancedAction} from '../public/shared/strategy.js';
@@ -61,6 +61,9 @@ test('shared scopes name players but carry no match, turn, account or place id',
   for(const secret of [m.state.matchId,w.session.user_id,rival.user_id,w.session.token_hash,context.guildId,context.channelId,m.seed,m.commitment])assert.ok(!text.includes(secret),'leaked '+secret);
   const one=all.players.find(p=>!p.isYou),only=await report(w.store,rival,params({scope:'world',player:one.key}),w.env);assert.equal(only.coverage.selected,1);assert.equal(only.trend,null,'one player’s playing days are not shown to others');assert.equal(only.players.length,2);
   assert.equal(all.tables.find(t=>t.id==='jev-pooled').rows[0][6]>=0,true);
+  const place={...rival,context:w.session.context??context},here=await report(w.store,place,params({scope:'server'}),w.env);assert.equal(here.players.length,1);
+  assert.ok(!all.players.some(p=>p.key===here.players[0].key),'a player code from one scope is not the code in another');assert.equal((await report(w.store,place,params({scope:'server',player:all.players.find(p=>!p.isYou).key}),w.env)).coverage.selected,0,'and does not work there');
+  const board=JSON.stringify(await leaderboard(w.store,rival,params({scope:'world',period:'all'}),w.env));assert.match(board,/Rival Player/);for(const secret of [m.state.matchId,w.session.user_id,rival.user_id,context.guildId])assert.ok(!board.includes(secret),'the leaderboard leaked '+secret);
   await w.store.run('UPDATE users SET blocked=1 WHERE discord_id=?',w.session.user_id);assert.equal((await report(w.store,rival,params({scope:'world'}),w.env)).players.length,1);
 });
 test('server and channel scopes need fresh verified context and use only that context',async t=>{
@@ -117,7 +120,8 @@ test('only finished Jev decisions with a different legal move can be reported',a
 });
 test('records from before these fields existed still open and say what is missing',async t=>{
   const w=await world(t),m=await play(w.store,w.session,w.env),id=m.state.matchId,edit=async change=>{const old=structuredClone(m);for(const e of old.events)if(e.decision)change(e.decision);await w.store.run('UPDATE matches SET payload_json=? WHERE id=?',JSON.stringify(old),id);return (await matchLog(w.store,w.session,id,w.env)).turns[0];};
-  assert.match((await edit(d=>{delete d.providerChoice;})).missing.join(),/raw pick was not stored/);
+  assert.deepEqual((await edit(d=>{delete d.providerChoice;})).missing,[],'one clear top option is Jev’s pick');
+  const tied=await edit(d=>{delete d.providerChoice;for(const k of Object.keys(d.probabilities))d.probabilities[k]=.1;});assert.match(tied.missing.join(),/raw pick was not stored/);assert.equal(tied.proposal.exact,false);
   const bare=await edit(d=>{for(const k of ['providerChoice','candidateEvidence','probabilities','confidence','inputHash','promptVersion','attempts','topMargin'])delete d[k];});
   assert.equal(bare.optionsFrom,'rules');assert.ok(bare.options.length);assert.equal(bare.question,null);assert.equal(bare.confidence,null);assert.equal(bare.quality.best,null);assert.equal(bare.timing.attempts,null);assert.ok(bare.missing.length>=5);
   const reworded=await edit(d=>{d.inputHash='0'.repeat(64);});assert.equal(reworded.requestMatches,false);assert.equal(reworded.question,null);assert.match(reworded.missing.join(),/fingerprint does not match/);

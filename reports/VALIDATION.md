@@ -129,4 +129,8 @@ Other fixes, checked with Playwright at 320, 390, 768 and 1440 (no Jev key; non-
 
 `npm run check` passes; `static-check.log` has the sizes. The recorded budget is close to its limit, so the next page addition will need a trim.
 
-Not checked here: layout in a real browser at any width, a screen reader, live TypeSafe or Discord traffic, Cloudflare Workers and D1. `tests/browser.py` now covers the two views, but it was not run because no browser was available.
+The first real run of `tests/browser.py` stopped at **Ask**, because the test never typed a question. It now fills the box with the first open question and waits for the next turn. That corrected version has not been run here, because no browser was available.
+
+The leaderboard no longer returns other players' Discord account ids, and a Reports player code works only in the scope and place it was made for. Both have tests.
+
+Not checked here: layout in a real browser at any width, a screen reader, live TypeSafe or Discord traffic, Cloudflare Workers and D1.
