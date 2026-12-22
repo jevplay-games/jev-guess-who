@@ -5,8 +5,8 @@
 {
   "syntaxModules": 51,
   "rosterValid": true,
-  "publicGzipBytes": 149749,
-  "publicJavaScriptGzipBytes": 48939,
+  "publicGzipBytes": 149896,
+  "publicJavaScriptGzipBytes": 49086,
   "budgets": {
     "javaScript": 60000,
     "allPublicAssets": 150000

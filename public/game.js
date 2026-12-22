@@ -335,16 +335,18 @@ $('export-matches').addEventListener('click',()=>{
   if(!analyticsData)return;const rows=analyticsData.matches.map(m=>({matchId:m.matchId,createdAt:new Date(m.createdAt).toISOString(),mode:m.mode,difficulty:m.difficulty,leagueId:m.leagueId,source:m.source,starter:m.starter,phase:m.phase,winner:m.winner,reason:m.reason,eligible:m.eligible,humanQuestions:m.actors.human.questions,jevQuestions:m.actors.jev.questions,durationMs:m.durationMs,providerAttempts:m.provider.attempts,fallbacks:m.provider.fallbackDecisions,knownInputTokens:m.provider.knownInputTokens,inputCostUsd:m.provider.inputCostUsd}));
   saveBlob('noul-who-matches.csv',csv(rows,Object.keys(rows[0]||{matchId:null})),'text/csv;charset=utf-8');
 });
+let boardTicket=0;
 async function loadLeaderboard(next=false){
-  const container=$('leaderboard-content');
+  const container=$('leaderboard-content'),mine=++boardTicket;container.replaceChildren();$('leaderboard-more').hidden=true;
   if(offline){container.replaceChildren(el('p','Official leaderboards require the online server. Offline practice never contributes.','muted'));return;}
   const params=new URLSearchParams({scope:$('leaderboard-scope').value,period:$('leaderboard-period').value,difficulty:$('leaderboard-difficulty').value});
   if(next&&leaderboardCursor)params.set('cursor',leaderboardCursor);
-  const data=await api('/api/leaderboard?'+params);leaderboardCursor=data.nextCursor;
+  const data=await api('/api/leaderboard?'+params);if(mine!==boardTicket)return;leaderboardCursor=data.nextCursor;
   container.replaceChildren(makeTable(['Rank','Player','Games','Wins','Losses','Win rate','Wilson lower bound'],data.entries.map(e=>[e.provisional?'Provisional':e.rank,e.display_name,e.games,e.wins,e.losses,pct(e.winRate),f(e.ranking_value,4)])));
   $('leaderboard-more').hidden=!leaderboardCursor;
 }
 $('refresh-leaderboard').addEventListener('click',()=>guarded(()=>loadLeaderboard(false)));
+for(const key of ['scope','difficulty','period'])$(`leaderboard-${key}`).addEventListener('change',()=>loadLeaderboard(false).catch(e=>notice(e.message)));
 $('leaderboard-more').addEventListener('click',()=>guarded(()=>loadLeaderboard(true)));
 async function initialize(){
   $('difficulty').value=setting('difficulty','jev');if(!$('difficulty').value)$('difficulty').value='jev';

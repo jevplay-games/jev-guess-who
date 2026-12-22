@@ -118,7 +118,7 @@ Other fixes, checked with Playwright at 320, 390, 768 and 1440 (no Jev key; non-
 
 ## Play and Reports views, Jev log and Jagged files (2026-12-22)
 
-`npm test`: **134 passed; 0 failed** (`unit-tests.tap`), 14 of them new in `tests/reports.test.mjs`. They run the real server handler, a SQLite database and the real page scripts on a small stand-in page, with a mocked TypeSafe provider. They cover:
+`npm test`: **135 passed; 0 failed** (`unit-tests.tap`), 15 of them new in `tests/reports.test.mjs`. They run the real server handler, a SQLite database and the real page scripts on a small stand-in page, with a mocked TypeSafe provider. They cover:
 - the owner's record, filters, and paging past 500 matches without a gap;
 - named players in the world, server and channel scopes with no match, turn, account or place id, and refusal without fresh Discord context;
 - 404 for another player's log or file, and 403 without a CSRF token;
@@ -134,3 +134,5 @@ The first real run of `tests/browser.py` stopped at **Ask**, because the test ne
 The leaderboard no longer returns other players' Discord account ids, and a Reports player code works only in the scope and place it was made for. Both have tests.
 
 Not checked here: layout in a real browser at any width, a screen reader, live TypeSafe or Discord traffic, Cloudflare Workers and D1.
+
+Follow-up: rows from an allowed scope used to stay visible after the next scope was refused. Changing scope or a filter clears every section at once, a refused scope leaves no earlier rows behind, and a late answer to an earlier request is dropped. The leaderboard does the same. The regression test in `tests/reports.test.mjs` fails on the earlier code.

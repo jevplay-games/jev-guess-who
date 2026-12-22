@@ -40,3 +40,7 @@ The server builds the file from named fields only (`evidenceOf` in `server/repor
 - the answer, how the match ended, the player's better move and reason, and what was not recorded
 
 It holds no match, account, session, server, channel or request id, no name, seed, commitment, secret pair, key, date or raw provider reply. Before replying, the server also checks the finished text against the private values of that match and refuses if any appears. Emails, links, mentions, long numbers, key-like strings and the player's own display name are cut from the reason, and the page says how many parts were cut.
+
+## Changing scope
+
+Changing scope or a filter clears every section at once, a refused scope leaves no earlier rows behind, and a late answer to an earlier request is dropped. The leaderboard does the same.

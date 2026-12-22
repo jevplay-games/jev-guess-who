@@ -1,8 +1,8 @@
 {
   "syntaxModules": 51,
   "rosterValid": true,
-  "publicGzipBytes": 149749,
-  "publicJavaScriptGzipBytes": 48939,
+  "publicGzipBytes": 149896,
+  "publicJavaScriptGzipBytes": 49086,
   "budgets": {
     "javaScript": 60000,
     "allPublicAssets": 150000
@@ -95,8 +95,8 @@
     },
     {
       "path": "public/game.js",
-      "bytes": 38189,
-      "gzipBytes": 13362
+      "bytes": 38474,
+      "gzipBytes": 13436
     },
     {
       "path": "public/index.html",
@@ -235,8 +235,8 @@
     },
     {
       "path": "public/reports.js",
-      "bytes": 25254,
-      "gzipBytes": 9002
+      "bytes": 25444,
+      "gzipBytes": 9075
     },
     {
       "path": "public/shared/analytics.js",
