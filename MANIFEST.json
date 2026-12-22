@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "project": "jev-noul-who",
-  "generatedAt": "2026-10-15T07:29:12.978697+00:00",
+  "generatedAt": "2026-12-22T07:21:51.781453+00:00",
   "excluded": [
     "local SQLite databases",
     "runtime sessions/data",
@@ -12,9 +12,124 @@
   ],
   "files": [
     {
+      "path": ".agents/skills/agents-sdk/LICENSE",
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/SKILL.md",
+      "bytes": 12275,
+      "sha256": "9bda4bd3adc5ab09e30c19ea6b9a0bf673f0a4b190bf7624fc1b0dc5f1fcf9c1"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/browse-the-web.md",
+      "bytes": 1627,
+      "sha256": "c78beb4ce000b40284f7fc90988471d06ac4db3c553878f29cc3276bbbfecfeb"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/callable.md",
+      "bytes": 2127,
+      "sha256": "42e1c0496022b0cacd3647510d2ca3afc87159d825f7072089ccbaf2307c641a"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/client-sdk.md",
+      "bytes": 1216,
+      "sha256": "efda15f0562b05832cc7017da1d3398764c1d4f125ea03f68df149e074c107e6"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/codemode.md",
+      "bytes": 2916,
+      "sha256": "bcc04b7787a7dc3ac6d2f35eb2889ac5ef88e7bece273a575e0cfe027b443f48"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/configuration.md",
+      "bytes": 1850,
+      "sha256": "4da1deb6c0f6e143b9bea5e048fa5de3b418f6b723912ad5c2b3434195f9991c"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/durable-execution.md",
+      "bytes": 1717,
+      "sha256": "782a3e886707b363e53bf9e93b2c62b24d95500aade0fd65f13029bd46dee604"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/email.md",
+      "bytes": 3556,
+      "sha256": "71eadd3631a7763dec0ce0b3d06316d1a70663e4cd1e16f8f8f5527d785d149d"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/human-in-the-loop.md",
+      "bytes": 929,
+      "sha256": "275aec5f411c94134c7841bb9f31f1c5a07a759ec9dda14df8d3ed4b96acee1a"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/mcp.md",
+      "bytes": 1325,
+      "sha256": "fdc0cb2e434da4750e892bfee9fd325a25d6bf113578892b0b4a3eaa4aded394"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/observability.md",
+      "bytes": 1352,
+      "sha256": "34e33ba3343320254b80c729e3c87f9eb3efa0be554875b18571cbb7d3530695"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/queue-retries.md",
+      "bytes": 1463,
+      "sha256": "966e7cbe309f46c7ed39f8a6e8fcd9beea0eeedc248a9005073a1266c188cf4d"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/routing.md",
+      "bytes": 1844,
+      "sha256": "a6d82c736eac8815c87b1d2203eec23e2d252f3de10d5c574c9d6e2a69c729d3"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/server-driven-messages.md",
+      "bytes": 868,
+      "sha256": "fb12b6e818ee46a9a9ef8a78492d5d01d93ac6da01fa1da5e551bd44d91ce671"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/skill-feedback.md",
+      "bytes": 2787,
+      "sha256": "4398b5597999dba7d0887bb62c30b8f917e78ab11600e2c8038dfe7a4d617392"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/state-scheduling.md",
+      "bytes": 1542,
+      "sha256": "76fca096c36f01b8c5420391de71bd22838bf0914adda303d384fecb99c79684"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/streaming-chat.md",
+      "bytes": 1464,
+      "sha256": "210ae4fafe0b4b553b98717c0df020a35d1ad2b9742e2083e406564200902174"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/think.md",
+      "bytes": 2933,
+      "sha256": "9ad3c294f7feef292cdbe6ece0ac916054e4604af00e91fd02a4216fc4ad9df5"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/voice.md",
+      "bytes": 1918,
+      "sha256": "ef23a2e20cdce96f606008f29d2d77145e04b0c73491505e5d971ec130bbe05f"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/webhooks-push.md",
+      "bytes": 2466,
+      "sha256": "0ec967c03a5701d04505b1d1e47d056dcaf30c8326299a014b3e3e84ed4ed22f"
+    },
+    {
+      "path": ".agents/skills/agents-sdk/references/workflows.md",
+      "bytes": 2378,
+      "sha256": "0cdf5b5fd935f0986c8c1b61306e8294bfe9b710ca856428cfb45296ab181aec"
+    },
+    {
       "path": ".env.example",
-      "bytes": 734,
-      "sha256": "a3022337423804aa230216f7c5503b1170cbc0d38e74542de811d13a76d0bb7e"
+      "bytes": 883,
+      "sha256": "43e2c414e193b24152af66ee73b0088d69a500da4e1ca6f4247d864b3bfb6e2f"
+    },
+    {
+      "path": ".github/workflows/deploy.yml",
+      "bytes": 1203,
+      "sha256": "4e5f3aa355c03480f855fc45e0b61c175f6048ac6836e8feb60480691ea88190"
     },
     {
       "path": ".gitignore",
@@ -98,8 +213,8 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "bytes": 14403,
-      "sha256": "fe26800cba85706aba55fc1c233acdcbbf293ba82d8b8c07b33607fe632b6a81"
+      "bytes": 15495,
+      "sha256": "c34982e3c1c12cf883b6c4503c03989ceb6246a9a5ae081fa063a0571616340a"
     },
     {
       "path": "docs/ENGINEERING.md",
@@ -133,8 +248,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 736,
-      "sha256": "6b2a3618772dee1ac3299c6cbcf1f0deba843724576afa913e148f634a3b0b6b"
+      "bytes": 818,
+      "sha256": "bd15eef6eb2085de3de3b42c33750ec5f7886d224c0fa67ea88b0c6ae75ecf6e"
     },
     {
       "path": "public/activity.js",
@@ -168,13 +283,13 @@
     },
     {
       "path": "public/brand/brand.css",
-      "bytes": 24879,
-      "sha256": "55744adbcefb36c65f35cad77994ab0c3436ec5de524fd9a57cfb3b7194e38e7"
+      "bytes": 27517,
+      "sha256": "9353a5912be8e753174d49f9153d1643127ab76e049ff6a0de5f2f8925056cae"
     },
     {
       "path": "public/brand/brand.js",
-      "bytes": 3484,
-      "sha256": "34a9382ddc340f1e67ac26b42c6949eff5bd4df3f41562524986a4ad273b80ae"
+      "bytes": 6139,
+      "sha256": "2b6ce07eff06330b48d4fda0d7e9397c7fac2b3efbdabb6429fe3fa62fe6951b"
     },
     {
       "path": "public/brand/favicon-32.png",
@@ -218,8 +333,8 @@
     },
     {
       "path": "public/game.css",
-      "bytes": 21597,
-      "sha256": "4ad3c7e2dd00379ed8c6ade4241513c1d6b254ac11dfb805e1f8d331d48cd397"
+      "bytes": 21614,
+      "sha256": "74449fc96c8b2e11ffa248558778abe9d98a4c6fee1025b5925e9efc83d23300"
     },
     {
       "path": "public/game.js",
@@ -499,12 +614,12 @@
     {
       "path": "reports/static-check.log",
       "bytes": 456,
-      "sha256": "af85def49130988189a9ef6f1352cf01e0e29f77ef2178eed3965c10c0f64437"
+      "sha256": "246b0cb7d2b6ad04ecfb9f290df3709f5d4d6d8e30317edb623f9764e01ec875"
     },
     {
       "path": "reports/static-checks.json",
       "bytes": 5540,
-      "sha256": "aeb9949ce020cdf5885f892ece5d49b0f12d9f23c3d5cd4985ef7f5f201e3815"
+      "sha256": "bd4a12017c66bcfae4e9bcebb263d9607a85aed5be1331aa3e89efdb2e732561"
     },
     {
       "path": "reports/unit-tests.tap",
@@ -525,6 +640,11 @@
       "path": "scripts/export-analytics.mjs",
       "bytes": 2183,
       "sha256": "217c39afe40b1b872a131e4dbea255f0598b43ea9934fc864c44cbceb550bcb2"
+    },
+    {
+      "path": "scripts/godaddy-deploy.js",
+      "bytes": 3120,
+      "sha256": "043de10ddd9d549e99f59ab8ae95c77e30d3a47fe92280f0d2454f130b9c62ad"
     },
     {
       "path": "scripts/portrait-check.mjs",
@@ -648,8 +768,8 @@
     },
     {
       "path": "tests/question-parse.test.mjs",
-      "bytes": 4014,
-      "sha256": "758a66a58d558998c7849f8d4bd818da22668aefc910cbf445b4a12f94520593"
+      "bytes": 3407,
+      "sha256": "0ca41919419c3c31c8e4906e03554e3aa759767458c22bd6f9a7118573488c3e"
     },
     {
       "path": "tests/reference-strategy.mjs",

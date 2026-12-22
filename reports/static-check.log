@@ -3,10 +3,10 @@
 > node scripts/check.mjs
 
 {
-  "syntaxModules": 41,
+  "syntaxModules": 42,
   "rosterValid": true,
-  "publicGzipBytes": 126848,
-  "publicJavaScriptGzipBytes": 28472,
+  "publicGzipBytes": 128836,
+  "publicJavaScriptGzipBytes": 29529,
   "budgets": {
     "javaScript": 60000,
     "allPublicAssets": 150000
