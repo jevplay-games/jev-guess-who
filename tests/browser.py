@@ -27,6 +27,7 @@ def module_url(path):
     if path in cache:
         return cache[path]
     source = path.read_text()
+    source = re.sub(r"import\((['\"])(\.[^'\"]+)\1\)", lambda m: 'import(' + json.dumps(module_url(path.parent / m.group(2))) + ')', source)
     source = re.sub(r"from\s+(['\"])(\.[^'\"]+)\1", lambda m: 'from ' + json.dumps(module_url(path.parent / m.group(2))), source)
     if path.name == 'game.js':
         source = source.replace('image.src=`/portraits/${c.id}.svg`', 'image.src=window.__PORTRAITS[c.id]')
@@ -84,14 +85,18 @@ def run():
         assert page.locator('#board .character').count() == 24
         checks.append('24 character cards rendered')
         page.locator('#new-game').click()
-        page.wait_for_function("document.querySelector('#ask').disabled === false", timeout=30000)
+        page.wait_for_function("document.querySelector('#question').disabled === false", timeout=30000)
         assert 'local' in page.locator('#opponent-source').inner_text().lower()
         checks.append('local opponent is explicitly labeled')
         assert page.locator('#secret img').get_attribute('alt')
         checks.append('own secret has full accessible trait description')
         page.screenshot(path=str(REPORTS / 'desktop-game.png'), full_page=True)
-        page.locator('#ask').click()
+        # Ask stays disabled until the box holds a question the rules can answer, and the box is emptied after each question.
+        page.locator('#question').fill(page.locator('#question-options option').first.get_attribute('value'))
         page.wait_for_function("document.querySelector('#ask').disabled === false", timeout=30000)
+        page.locator('#ask').click()
+        page.wait_for_function("document.querySelectorAll('.history-entry').length >= 2 && document.querySelector('#question').disabled === false", timeout=30000)
+        assert page.locator('#question').input_value() == ''
         assert page.locator('.history-entry').count() >= 2
         checks.append('human question, automatic elimination and opponent response')
         page.locator('#text-mode').check()
@@ -102,6 +107,13 @@ def run():
         assert page.locator('#rules-dialog').is_visible()
         page.keyboard.press('Escape')
         checks.append('rules dialog keyboard dismissal')
+        page.locator('#tab-reports').click()
+        page.wait_for_selector('#panel-overview .rp-kpis')
+        assert not page.locator('#board').is_visible()
+        checks.append('Reports hides the board and loads My record')
+        page.locator('#tab-log').click()
+        page.wait_for_selector('#panel-log h2')
+        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
         page.locator('#tab-analytics').click()
         page.wait_for_selector('.kpi-grid')
         assert page.locator('#analytics-content table').count() >= 10
@@ -109,6 +121,8 @@ def run():
         checks.append('analytics tables, cohorts and coverage visible')
         page.screenshot(path=str(REPORTS / 'desktop-analytics.png'), full_page=True)
         page.locator('#tab-play').click()
+        assert page.locator('#board').is_visible() and page.locator('.history-entry').count() >= 2
+        checks.append('Play returns to the same match')
         page.set_viewport_size({'width':390,'height':844})
         assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
         assert page.locator('#board').evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length") == 4
@@ -120,6 +134,8 @@ def run():
         page.wait_for_selector('#result:not([hidden])')
         assert page.locator('#export-replay').is_enabled()
         checks.append('terminal result and replay export become available')
+        page.locator('#tab-reports').click()
+        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
         page.locator('#tab-leaderboard').click()
         page.wait_for_selector('#leaderboard-content table')
         checks.append('world leaderboard loads without fabricating entries')

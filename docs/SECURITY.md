@@ -38,6 +38,8 @@ A terminal replay recomputes initialization commitment, action order/answers, ma
 
 Application quotas, bounded bodies, bounded inference attempts and a deterministic fallback limit obvious abuse. Fallback permanently removes ranking eligibility. Each inference attempt is also recorded operationally so discarded responses are not silently excluded from usage diagnostics.
 
+- Reports: turn logs and evidence files are owner-checked on the server (404 for anyone else), shared scopes read only verified per-match summaries, and an evidence file is built from named fields and then checked against the match's private values. `tests/reports.test.mjs` covers each of these with records that hold private ids, keys and provider dumps.
+
 ## What remains a deployment responsibility
 
 This package is not a penetration-test certificate. Live credential flows, actual provider availability, Cloudflare runtime behavior, external monitoring, backups and recovery need staging validation.

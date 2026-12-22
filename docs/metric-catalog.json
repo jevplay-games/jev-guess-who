@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "analyticsVersion": "analytics-1",
   "generatedFor": "Noul Who Human vs Jev source package",
-  "entryCount": 324,
+  "entryCount": 331,
   "pathNotation": "Curly braces indicate alternatives/dynamic cohort keys; [] indicates array elements. Distribution statistics are separately documented paths, not independent metric families.",
   "globalRules": [
     "Missing measurements remain null or absent; an unknown bill is not zero.",
@@ -79,7 +79,7 @@
     {
       "path": "event.metrics.expectedInformationGain",
       "unit": "bits",
-      "definition": "Binary entropy \u2212p log2 p\u2212(1\u2212p)log2(1\u2212p), p=yesCount/beforeCount.",
+      "definition": "Binary entropy −p log2 p−(1−p)log2(1−p), p=yesCount/beforeCount.",
       "source": "public/shared/analytics.js",
       "missing": "null when unavailable or inapplicable; counts use 0 when an observed collection is empty",
       "aggregation": "See definition and cohort selection"
@@ -95,7 +95,7 @@
     {
       "path": "event.metrics.splitBalance",
       "unit": "ratio",
-      "definition": "2 \u00d7 min(yesCount,noCount) / beforeCount; 1 is balanced.",
+      "definition": "2 × min(yesCount,noCount) / beforeCount; 1 is balanced.",
       "source": "public/shared/analytics.js",
       "missing": "null when unavailable or inapplicable; counts use 0 when an observed collection is empty",
       "aggregation": "See definition and cohort selection"
@@ -103,7 +103,7 @@
     {
       "path": "event.metrics.expectedRemaining",
       "unit": "characters",
-      "definition": "(yesCount\u00b2+noCount\u00b2)/beforeCount.",
+      "definition": "(yesCount²+noCount²)/beforeCount.",
       "source": "public/shared/analytics.js",
       "missing": "null when unavailable or inapplicable; counts use 0 when an observed collection is empty",
       "aggregation": "See definition and cohort selection"
@@ -263,7 +263,7 @@
     {
       "path": "event.decision.entropy",
       "unit": "bits",
-      "definition": "\u2212sum(p log2 p) of the Choice distribution.",
+      "definition": "−sum(p log2 p) of the Choice distribution.",
       "source": "server/jev.js; public/shared/analytics.js",
       "missing": "null when unavailable or inapplicable; counts use 0 when an observed collection is empty",
       "aggregation": "See definition and cohort selection"
@@ -447,7 +447,7 @@
     {
       "path": "match.actors.{human|jev}.expectedInformationGain.n",
       "unit": "observations",
-      "definition": "n of this actor\u2019s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of this actor’s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -455,7 +455,7 @@
     {
       "path": "match.actors.{human|jev}.expectedInformationGain.min",
       "unit": "bits",
-      "definition": "min of this actor\u2019s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of this actor’s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -463,7 +463,7 @@
     {
       "path": "match.actors.{human|jev}.expectedInformationGain.mean",
       "unit": "bits",
-      "definition": "mean of this actor\u2019s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of this actor’s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -471,7 +471,7 @@
     {
       "path": "match.actors.{human|jev}.expectedInformationGain.p50",
       "unit": "bits",
-      "definition": "p50 of this actor\u2019s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of this actor’s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -479,7 +479,7 @@
     {
       "path": "match.actors.{human|jev}.expectedInformationGain.p90",
       "unit": "bits",
-      "definition": "p90 of this actor\u2019s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of this actor’s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -487,7 +487,7 @@
     {
       "path": "match.actors.{human|jev}.expectedInformationGain.p95",
       "unit": "bits",
-      "definition": "p95 of this actor\u2019s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of this actor’s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -495,7 +495,7 @@
     {
       "path": "match.actors.{human|jev}.expectedInformationGain.p99",
       "unit": "bits",
-      "definition": "p99 of this actor\u2019s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of this actor’s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -503,7 +503,7 @@
     {
       "path": "match.actors.{human|jev}.expectedInformationGain.max",
       "unit": "bits",
-      "definition": "max of this actor\u2019s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of this actor’s expectedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -511,7 +511,7 @@
     {
       "path": "match.actors.{human|jev}.realizedInformationGain.n",
       "unit": "observations",
-      "definition": "n of this actor\u2019s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of this actor’s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -519,7 +519,7 @@
     {
       "path": "match.actors.{human|jev}.realizedInformationGain.min",
       "unit": "bits",
-      "definition": "min of this actor\u2019s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of this actor’s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -527,7 +527,7 @@
     {
       "path": "match.actors.{human|jev}.realizedInformationGain.mean",
       "unit": "bits",
-      "definition": "mean of this actor\u2019s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of this actor’s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -535,7 +535,7 @@
     {
       "path": "match.actors.{human|jev}.realizedInformationGain.p50",
       "unit": "bits",
-      "definition": "p50 of this actor\u2019s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of this actor’s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -543,7 +543,7 @@
     {
       "path": "match.actors.{human|jev}.realizedInformationGain.p90",
       "unit": "bits",
-      "definition": "p90 of this actor\u2019s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of this actor’s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -551,7 +551,7 @@
     {
       "path": "match.actors.{human|jev}.realizedInformationGain.p95",
       "unit": "bits",
-      "definition": "p95 of this actor\u2019s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of this actor’s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -559,7 +559,7 @@
     {
       "path": "match.actors.{human|jev}.realizedInformationGain.p99",
       "unit": "bits",
-      "definition": "p99 of this actor\u2019s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of this actor’s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -567,7 +567,7 @@
     {
       "path": "match.actors.{human|jev}.realizedInformationGain.max",
       "unit": "bits",
-      "definition": "max of this actor\u2019s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of this actor’s realizedInformationGain values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -575,7 +575,7 @@
     {
       "path": "match.actors.{human|jev}.informationGainRegret.n",
       "unit": "observations",
-      "definition": "n of this actor\u2019s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of this actor’s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -583,7 +583,7 @@
     {
       "path": "match.actors.{human|jev}.informationGainRegret.min",
       "unit": "bits",
-      "definition": "min of this actor\u2019s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of this actor’s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -591,7 +591,7 @@
     {
       "path": "match.actors.{human|jev}.informationGainRegret.mean",
       "unit": "bits",
-      "definition": "mean of this actor\u2019s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of this actor’s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -599,7 +599,7 @@
     {
       "path": "match.actors.{human|jev}.informationGainRegret.p50",
       "unit": "bits",
-      "definition": "p50 of this actor\u2019s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of this actor’s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -607,7 +607,7 @@
     {
       "path": "match.actors.{human|jev}.informationGainRegret.p90",
       "unit": "bits",
-      "definition": "p90 of this actor\u2019s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of this actor’s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -615,7 +615,7 @@
     {
       "path": "match.actors.{human|jev}.informationGainRegret.p95",
       "unit": "bits",
-      "definition": "p95 of this actor\u2019s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of this actor’s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -623,7 +623,7 @@
     {
       "path": "match.actors.{human|jev}.informationGainRegret.p99",
       "unit": "bits",
-      "definition": "p99 of this actor\u2019s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of this actor’s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -631,7 +631,7 @@
     {
       "path": "match.actors.{human|jev}.informationGainRegret.max",
       "unit": "bits",
-      "definition": "max of this actor\u2019s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of this actor’s informationGainRegret values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -639,7 +639,7 @@
     {
       "path": "match.actors.{human|jev}.splitBalance.n",
       "unit": "observations",
-      "definition": "n of this actor\u2019s splitBalance values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of this actor’s splitBalance values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -647,7 +647,7 @@
     {
       "path": "match.actors.{human|jev}.splitBalance.min",
       "unit": "ratio",
-      "definition": "min of this actor\u2019s splitBalance values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of this actor’s splitBalance values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -655,7 +655,7 @@
     {
       "path": "match.actors.{human|jev}.splitBalance.mean",
       "unit": "ratio",
-      "definition": "mean of this actor\u2019s splitBalance values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of this actor’s splitBalance values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -663,7 +663,7 @@
     {
       "path": "match.actors.{human|jev}.splitBalance.p50",
       "unit": "ratio",
-      "definition": "p50 of this actor\u2019s splitBalance values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of this actor’s splitBalance values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -671,7 +671,7 @@
     {
       "path": "match.actors.{human|jev}.splitBalance.p90",
       "unit": "ratio",
-      "definition": "p90 of this actor\u2019s splitBalance values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of this actor’s splitBalance values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -679,7 +679,7 @@
     {
       "path": "match.actors.{human|jev}.splitBalance.p95",
       "unit": "ratio",
-      "definition": "p95 of this actor\u2019s splitBalance values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of this actor’s splitBalance values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -687,7 +687,7 @@
     {
       "path": "match.actors.{human|jev}.splitBalance.p99",
       "unit": "ratio",
-      "definition": "p99 of this actor\u2019s splitBalance values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of this actor’s splitBalance values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -695,7 +695,7 @@
     {
       "path": "match.actors.{human|jev}.splitBalance.max",
       "unit": "ratio",
-      "definition": "max of this actor\u2019s splitBalance values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of this actor’s splitBalance values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -703,7 +703,7 @@
     {
       "path": "match.actors.{human|jev}.wallTurnMs.n",
       "unit": "observations",
-      "definition": "n of this actor\u2019s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of this actor’s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -711,7 +711,7 @@
     {
       "path": "match.actors.{human|jev}.wallTurnMs.min",
       "unit": "milliseconds",
-      "definition": "min of this actor\u2019s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of this actor’s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -719,7 +719,7 @@
     {
       "path": "match.actors.{human|jev}.wallTurnMs.mean",
       "unit": "milliseconds",
-      "definition": "mean of this actor\u2019s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of this actor’s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -727,7 +727,7 @@
     {
       "path": "match.actors.{human|jev}.wallTurnMs.p50",
       "unit": "milliseconds",
-      "definition": "p50 of this actor\u2019s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of this actor’s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -735,7 +735,7 @@
     {
       "path": "match.actors.{human|jev}.wallTurnMs.p90",
       "unit": "milliseconds",
-      "definition": "p90 of this actor\u2019s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of this actor’s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -743,7 +743,7 @@
     {
       "path": "match.actors.{human|jev}.wallTurnMs.p95",
       "unit": "milliseconds",
-      "definition": "p95 of this actor\u2019s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of this actor’s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -751,7 +751,7 @@
     {
       "path": "match.actors.{human|jev}.wallTurnMs.p99",
       "unit": "milliseconds",
-      "definition": "p99 of this actor\u2019s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of this actor’s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -759,7 +759,7 @@
     {
       "path": "match.actors.{human|jev}.wallTurnMs.max",
       "unit": "milliseconds",
-      "definition": "max of this actor\u2019s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of this actor’s wallTurnMs values; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -831,7 +831,7 @@
     {
       "path": "match.provider.latencyMs.n",
       "unit": "observations",
-      "definition": "n of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -839,7 +839,7 @@
     {
       "path": "match.provider.latencyMs.min",
       "unit": "milliseconds",
-      "definition": "min of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -847,7 +847,7 @@
     {
       "path": "match.provider.latencyMs.mean",
       "unit": "milliseconds",
-      "definition": "mean of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -855,7 +855,7 @@
     {
       "path": "match.provider.latencyMs.p50",
       "unit": "milliseconds",
-      "definition": "p50 of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -863,7 +863,7 @@
     {
       "path": "match.provider.latencyMs.p90",
       "unit": "milliseconds",
-      "definition": "p90 of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -871,7 +871,7 @@
     {
       "path": "match.provider.latencyMs.p95",
       "unit": "milliseconds",
-      "definition": "p95 of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -879,7 +879,7 @@
     {
       "path": "match.provider.latencyMs.p99",
       "unit": "milliseconds",
-      "definition": "p99 of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -887,7 +887,7 @@
     {
       "path": "match.provider.latencyMs.max",
       "unit": "milliseconds",
-      "definition": "max of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of latencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -895,7 +895,7 @@
     {
       "path": "match.provider.attemptLatencyMs.n",
       "unit": "observations",
-      "definition": "n of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -903,7 +903,7 @@
     {
       "path": "match.provider.attemptLatencyMs.min",
       "unit": "milliseconds",
-      "definition": "min of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -911,7 +911,7 @@
     {
       "path": "match.provider.attemptLatencyMs.mean",
       "unit": "milliseconds",
-      "definition": "mean of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -919,7 +919,7 @@
     {
       "path": "match.provider.attemptLatencyMs.p50",
       "unit": "milliseconds",
-      "definition": "p50 of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -927,7 +927,7 @@
     {
       "path": "match.provider.attemptLatencyMs.p90",
       "unit": "milliseconds",
-      "definition": "p90 of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -935,7 +935,7 @@
     {
       "path": "match.provider.attemptLatencyMs.p95",
       "unit": "milliseconds",
-      "definition": "p95 of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -943,7 +943,7 @@
     {
       "path": "match.provider.attemptLatencyMs.p99",
       "unit": "milliseconds",
-      "definition": "p99 of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -951,7 +951,7 @@
     {
       "path": "match.provider.attemptLatencyMs.max",
       "unit": "milliseconds",
-      "definition": "max of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of attemptLatencyMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -959,7 +959,7 @@
     {
       "path": "match.provider.buildMs.n",
       "unit": "observations",
-      "definition": "n of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -967,7 +967,7 @@
     {
       "path": "match.provider.buildMs.min",
       "unit": "milliseconds",
-      "definition": "min of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -975,7 +975,7 @@
     {
       "path": "match.provider.buildMs.mean",
       "unit": "milliseconds",
-      "definition": "mean of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -983,7 +983,7 @@
     {
       "path": "match.provider.buildMs.p50",
       "unit": "milliseconds",
-      "definition": "p50 of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -991,7 +991,7 @@
     {
       "path": "match.provider.buildMs.p90",
       "unit": "milliseconds",
-      "definition": "p90 of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -999,7 +999,7 @@
     {
       "path": "match.provider.buildMs.p95",
       "unit": "milliseconds",
-      "definition": "p95 of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1007,7 +1007,7 @@
     {
       "path": "match.provider.buildMs.p99",
       "unit": "milliseconds",
-      "definition": "p99 of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1015,7 +1015,7 @@
     {
       "path": "match.provider.buildMs.max",
       "unit": "milliseconds",
-      "definition": "max of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of buildMs values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1023,7 +1023,7 @@
     {
       "path": "match.provider.candidateCount.n",
       "unit": "observations",
-      "definition": "n of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1031,7 +1031,7 @@
     {
       "path": "match.provider.candidateCount.min",
       "unit": "actions",
-      "definition": "min of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1039,7 +1039,7 @@
     {
       "path": "match.provider.candidateCount.mean",
       "unit": "actions",
-      "definition": "mean of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1047,7 +1047,7 @@
     {
       "path": "match.provider.candidateCount.p50",
       "unit": "actions",
-      "definition": "p50 of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1055,7 +1055,7 @@
     {
       "path": "match.provider.candidateCount.p90",
       "unit": "actions",
-      "definition": "p90 of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1063,7 +1063,7 @@
     {
       "path": "match.provider.candidateCount.p95",
       "unit": "actions",
-      "definition": "p95 of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1071,7 +1071,7 @@
     {
       "path": "match.provider.candidateCount.p99",
       "unit": "actions",
-      "definition": "p99 of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1079,7 +1079,7 @@
     {
       "path": "match.provider.candidateCount.max",
       "unit": "actions",
-      "definition": "max of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of candidateCount values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1087,7 +1087,7 @@
     {
       "path": "match.provider.confidence.n",
       "unit": "observations",
-      "definition": "n of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1095,7 +1095,7 @@
     {
       "path": "match.provider.confidence.min",
       "unit": "ratio",
-      "definition": "min of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1103,7 +1103,7 @@
     {
       "path": "match.provider.confidence.mean",
       "unit": "ratio",
-      "definition": "mean of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1111,7 +1111,7 @@
     {
       "path": "match.provider.confidence.p50",
       "unit": "ratio",
-      "definition": "p50 of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1119,7 +1119,7 @@
     {
       "path": "match.provider.confidence.p90",
       "unit": "ratio",
-      "definition": "p90 of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1127,7 +1127,7 @@
     {
       "path": "match.provider.confidence.p95",
       "unit": "ratio",
-      "definition": "p95 of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1135,7 +1135,7 @@
     {
       "path": "match.provider.confidence.p99",
       "unit": "ratio",
-      "definition": "p99 of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1143,7 +1143,7 @@
     {
       "path": "match.provider.confidence.max",
       "unit": "ratio",
-      "definition": "max of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of confidence values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1151,7 +1151,7 @@
     {
       "path": "match.provider.normalizedEntropy.n",
       "unit": "observations",
-      "definition": "n of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1159,7 +1159,7 @@
     {
       "path": "match.provider.normalizedEntropy.min",
       "unit": "ratio",
-      "definition": "min of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1167,7 +1167,7 @@
     {
       "path": "match.provider.normalizedEntropy.mean",
       "unit": "ratio",
-      "definition": "mean of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1175,7 +1175,7 @@
     {
       "path": "match.provider.normalizedEntropy.p50",
       "unit": "ratio",
-      "definition": "p50 of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1183,7 +1183,7 @@
     {
       "path": "match.provider.normalizedEntropy.p90",
       "unit": "ratio",
-      "definition": "p90 of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1191,7 +1191,7 @@
     {
       "path": "match.provider.normalizedEntropy.p95",
       "unit": "ratio",
-      "definition": "p95 of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1199,7 +1199,7 @@
     {
       "path": "match.provider.normalizedEntropy.p99",
       "unit": "ratio",
-      "definition": "p99 of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1207,7 +1207,7 @@
     {
       "path": "match.provider.normalizedEntropy.max",
       "unit": "ratio",
-      "definition": "max of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of normalizedEntropy values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1215,7 +1215,7 @@
     {
       "path": "match.provider.completedSearchDepth.n",
       "unit": "observations",
-      "definition": "n of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1223,7 +1223,7 @@
     {
       "path": "match.provider.completedSearchDepth.min",
       "unit": "action plies",
-      "definition": "min of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1231,7 +1231,7 @@
     {
       "path": "match.provider.completedSearchDepth.mean",
       "unit": "action plies",
-      "definition": "mean of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1239,7 +1239,7 @@
     {
       "path": "match.provider.completedSearchDepth.p50",
       "unit": "action plies",
-      "definition": "p50 of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1247,7 +1247,7 @@
     {
       "path": "match.provider.completedSearchDepth.p90",
       "unit": "action plies",
-      "definition": "p90 of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1255,7 +1255,7 @@
     {
       "path": "match.provider.completedSearchDepth.p95",
       "unit": "action plies",
-      "definition": "p95 of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1263,7 +1263,7 @@
     {
       "path": "match.provider.completedSearchDepth.p99",
       "unit": "action plies",
-      "definition": "p99 of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1271,7 +1271,7 @@
     {
       "path": "match.provider.completedSearchDepth.max",
       "unit": "action plies",
-      "definition": "max of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of completedSearchDepth values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1279,7 +1279,7 @@
     {
       "path": "match.provider.searchRegret.n",
       "unit": "observations",
-      "definition": "n of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1287,7 +1287,7 @@
     {
       "path": "match.provider.searchRegret.min",
       "unit": "probability difference",
-      "definition": "min of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1295,7 +1295,7 @@
     {
       "path": "match.provider.searchRegret.mean",
       "unit": "probability difference",
-      "definition": "mean of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1303,7 +1303,7 @@
     {
       "path": "match.provider.searchRegret.p50",
       "unit": "probability difference",
-      "definition": "p50 of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1311,7 +1311,7 @@
     {
       "path": "match.provider.searchRegret.p90",
       "unit": "probability difference",
-      "definition": "p90 of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1319,7 +1319,7 @@
     {
       "path": "match.provider.searchRegret.p95",
       "unit": "probability difference",
-      "definition": "p95 of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1327,7 +1327,7 @@
     {
       "path": "match.provider.searchRegret.p99",
       "unit": "probability difference",
-      "definition": "p99 of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1335,7 +1335,7 @@
     {
       "path": "match.provider.searchRegret.max",
       "unit": "probability difference",
-      "definition": "max of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of searchRegret values in the matching decision or attempt population; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1375,7 +1375,7 @@
     {
       "path": "match.provider.inputCostUsd",
       "unit": "USD",
-      "definition": "Known input tokens \u00d7 configured rate /1e6 only when every attempt has known usage; otherwise null. Not a complete multi-component bill.",
+      "definition": "Known input tokens × configured rate /1e6 only when every attempt has known usage; otherwise null. Not a complete multi-component bill.",
       "source": "public/shared/analytics.js",
       "missing": "null when unavailable or inapplicable; counts use 0 when an observed collection is empty",
       "aggregation": "See definition and cohort selection"
@@ -1399,7 +1399,7 @@
     {
       "path": "match.durationMs",
       "unit": "milliseconds",
-      "definition": "finishedAt\u2212createdAt for terminal matches.",
+      "definition": "finishedAt−createdAt for terminal matches.",
       "source": "public/shared/analytics.js",
       "missing": "null when unavailable or inapplicable; counts use 0 when an observed collection is empty",
       "aggregation": "See definition and cohort selection"
@@ -1663,7 +1663,7 @@
     {
       "path": "aggregate.durationMs.n",
       "unit": "observations",
-      "definition": "n of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1671,7 +1671,7 @@
     {
       "path": "aggregate.durationMs.min",
       "unit": "milliseconds",
-      "definition": "min of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1679,7 +1679,7 @@
     {
       "path": "aggregate.durationMs.mean",
       "unit": "milliseconds",
-      "definition": "mean of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1687,7 +1687,7 @@
     {
       "path": "aggregate.durationMs.p50",
       "unit": "milliseconds",
-      "definition": "p50 of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1695,7 +1695,7 @@
     {
       "path": "aggregate.durationMs.p90",
       "unit": "milliseconds",
-      "definition": "p90 of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1703,7 +1703,7 @@
     {
       "path": "aggregate.durationMs.p95",
       "unit": "milliseconds",
-      "definition": "p95 of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1711,7 +1711,7 @@
     {
       "path": "aggregate.durationMs.p99",
       "unit": "milliseconds",
-      "definition": "p99 of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1719,7 +1719,7 @@
     {
       "path": "aggregate.durationMs.max",
       "unit": "milliseconds",
-      "definition": "max of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of pooled durationMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1727,7 +1727,7 @@
     {
       "path": "aggregate.humanWallTurnMs.n",
       "unit": "observations",
-      "definition": "n of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1735,7 +1735,7 @@
     {
       "path": "aggregate.humanWallTurnMs.min",
       "unit": "milliseconds",
-      "definition": "min of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1743,7 +1743,7 @@
     {
       "path": "aggregate.humanWallTurnMs.mean",
       "unit": "milliseconds",
-      "definition": "mean of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1751,7 +1751,7 @@
     {
       "path": "aggregate.humanWallTurnMs.p50",
       "unit": "milliseconds",
-      "definition": "p50 of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1759,7 +1759,7 @@
     {
       "path": "aggregate.humanWallTurnMs.p90",
       "unit": "milliseconds",
-      "definition": "p90 of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1767,7 +1767,7 @@
     {
       "path": "aggregate.humanWallTurnMs.p95",
       "unit": "milliseconds",
-      "definition": "p95 of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1775,7 +1775,7 @@
     {
       "path": "aggregate.humanWallTurnMs.p99",
       "unit": "milliseconds",
-      "definition": "p99 of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1783,7 +1783,7 @@
     {
       "path": "aggregate.humanWallTurnMs.max",
       "unit": "milliseconds",
-      "definition": "max of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of pooled humanWallTurnMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1791,7 +1791,7 @@
     {
       "path": "aggregate.jevLatencyMs.n",
       "unit": "observations",
-      "definition": "n of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1799,7 +1799,7 @@
     {
       "path": "aggregate.jevLatencyMs.min",
       "unit": "milliseconds",
-      "definition": "min of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1807,7 +1807,7 @@
     {
       "path": "aggregate.jevLatencyMs.mean",
       "unit": "milliseconds",
-      "definition": "mean of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1815,7 +1815,7 @@
     {
       "path": "aggregate.jevLatencyMs.p50",
       "unit": "milliseconds",
-      "definition": "p50 of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1823,7 +1823,7 @@
     {
       "path": "aggregate.jevLatencyMs.p90",
       "unit": "milliseconds",
-      "definition": "p90 of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1831,7 +1831,7 @@
     {
       "path": "aggregate.jevLatencyMs.p95",
       "unit": "milliseconds",
-      "definition": "p95 of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1839,7 +1839,7 @@
     {
       "path": "aggregate.jevLatencyMs.p99",
       "unit": "milliseconds",
-      "definition": "p99 of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1847,7 +1847,7 @@
     {
       "path": "aggregate.jevLatencyMs.max",
       "unit": "milliseconds",
-      "definition": "max of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of pooled jevLatencyMs values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1855,7 +1855,7 @@
     {
       "path": "aggregate.confidence.n",
       "unit": "observations",
-      "definition": "n of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1863,7 +1863,7 @@
     {
       "path": "aggregate.confidence.min",
       "unit": "ratio",
-      "definition": "min of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1871,7 +1871,7 @@
     {
       "path": "aggregate.confidence.mean",
       "unit": "ratio",
-      "definition": "mean of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1879,7 +1879,7 @@
     {
       "path": "aggregate.confidence.p50",
       "unit": "ratio",
-      "definition": "p50 of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1887,7 +1887,7 @@
     {
       "path": "aggregate.confidence.p90",
       "unit": "ratio",
-      "definition": "p90 of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1895,7 +1895,7 @@
     {
       "path": "aggregate.confidence.p95",
       "unit": "ratio",
-      "definition": "p95 of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1903,7 +1903,7 @@
     {
       "path": "aggregate.confidence.p99",
       "unit": "ratio",
-      "definition": "p99 of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1911,7 +1911,7 @@
     {
       "path": "aggregate.confidence.max",
       "unit": "ratio",
-      "definition": "max of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of pooled confidence values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1919,7 +1919,7 @@
     {
       "path": "aggregate.candidateCount.n",
       "unit": "observations",
-      "definition": "n of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1927,7 +1927,7 @@
     {
       "path": "aggregate.candidateCount.min",
       "unit": "actions",
-      "definition": "min of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1935,7 +1935,7 @@
     {
       "path": "aggregate.candidateCount.mean",
       "unit": "actions",
-      "definition": "mean of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1943,7 +1943,7 @@
     {
       "path": "aggregate.candidateCount.p50",
       "unit": "actions",
-      "definition": "p50 of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1951,7 +1951,7 @@
     {
       "path": "aggregate.candidateCount.p90",
       "unit": "actions",
-      "definition": "p90 of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1959,7 +1959,7 @@
     {
       "path": "aggregate.candidateCount.p95",
       "unit": "actions",
-      "definition": "p95 of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1967,7 +1967,7 @@
     {
       "path": "aggregate.candidateCount.p99",
       "unit": "actions",
-      "definition": "p99 of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -1975,7 +1975,7 @@
     {
       "path": "aggregate.candidateCount.max",
       "unit": "actions",
-      "definition": "max of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of pooled candidateCount values from selected retained matches, with the implementation source filters; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -2431,7 +2431,7 @@
     {
       "path": "operations.provider.latencyMs.n",
       "unit": "observations",
-      "definition": "n of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "n of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/operations-analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -2439,7 +2439,7 @@
     {
       "path": "operations.provider.latencyMs.min",
       "unit": "milliseconds",
-      "definition": "min of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "min of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/operations-analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -2447,7 +2447,7 @@
     {
       "path": "operations.provider.latencyMs.mean",
       "unit": "milliseconds",
-      "definition": "mean of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "mean of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/operations-analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -2455,7 +2455,7 @@
     {
       "path": "operations.provider.latencyMs.p50",
       "unit": "milliseconds",
-      "definition": "p50 of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p50 of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/operations-analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -2463,7 +2463,7 @@
     {
       "path": "operations.provider.latencyMs.p90",
       "unit": "milliseconds",
-      "definition": "p90 of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p90 of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/operations-analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -2471,7 +2471,7 @@
     {
       "path": "operations.provider.latencyMs.p95",
       "unit": "milliseconds",
-      "definition": "p95 of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p95 of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/operations-analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -2479,7 +2479,7 @@
     {
       "path": "operations.provider.latencyMs.p99",
       "unit": "milliseconds",
-      "definition": "p99 of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "p99 of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/operations-analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -2487,7 +2487,7 @@
     {
       "path": "operations.provider.latencyMs.max",
       "unit": "milliseconds",
-      "definition": "max of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n\u22121)p.",
+      "definition": "max of all retained provider attempt latency measurements; finite observations only. Percentiles use linear interpolation at (n−1)p.",
       "source": "public/shared/operations-analytics.js",
       "missing": "n is 0 when no measurements; other statistics are null when n=0",
       "aggregation": "Never average percentiles to obtain a pooled percentile; pool raw measurements instead."
@@ -2603,6 +2603,62 @@
       "source": "server/matches.js",
       "missing": "null when unavailable or inapplicable; counts use 0 when an observed collection is empty",
       "aggregation": "See definition and cohort selection"
+    },
+    {
+      "path": "report.tables.quality.matchRate",
+      "unit": "fraction",
+      "definition": "Jev decisions whose measure equals the best among the options offered, divided by Jev decisions that can be compared.",
+      "source": "public/shared/reports.js and public/shared/report-kit.js",
+      "missing": "null when it was not stored; the page then says 'Not recorded' or shows a dash",
+      "aggregation": "See docs/REPORTS.md"
+    },
+    {
+      "path": "report.tables.quality.shortfall",
+      "unit": "win estimate or bits",
+      "definition": "Best offered measure minus the chosen one. Search win estimate on Hard and Jev, expected information on Easy and Normal.",
+      "source": "public/shared/reports.js and public/shared/report-kit.js",
+      "missing": "null when it was not stored; the page then says 'Not recorded' or shows a dash",
+      "aggregation": "See docs/REPORTS.md"
+    },
+    {
+      "path": "report.tables.confidence.matchRate",
+      "unit": "fraction",
+      "definition": "The match rate within a band of Jev selection confidence.",
+      "source": "public/shared/reports.js and public/shared/report-kit.js",
+      "missing": "null when it was not stored; the page then says 'Not recorded' or shows a dash",
+      "aggregation": "See docs/REPORTS.md"
+    },
+    {
+      "path": "report.tables.efficiency.bestShare",
+      "unit": "fraction",
+      "definition": "Questions with as much expected information as the best legal question, divided by questions scored, by candidates left.",
+      "source": "public/shared/reports.js and public/shared/report-kit.js",
+      "missing": "null when it was not stored; the page then says 'Not recorded' or shows a dash",
+      "aggregation": "See docs/REPORTS.md"
+    },
+    {
+      "path": "report.trend.points[].latencyMs",
+      "unit": "milliseconds",
+      "definition": "Median Jev decision latency per UTC day or week for the owner; decision-weighted mean in shared scopes.",
+      "source": "public/shared/reports.js and public/shared/report-kit.js",
+      "missing": "null when it was not stored; the page then says 'Not recorded' or shows a dash",
+      "aggregation": "See docs/REPORTS.md"
+    },
+    {
+      "path": "report.players[].interval",
+      "unit": "fraction pair",
+      "definition": "95% Wilson interval of verified wins over verified results.",
+      "source": "public/shared/reports.js and public/shared/report-kit.js",
+      "missing": "null when it was not stored; the page then says 'Not recorded' or shows a dash",
+      "aggregation": "See docs/REPORTS.md"
+    },
+    {
+      "path": "report.kpis[].value",
+      "unit": "as labelled",
+      "definition": "Headline figure; its note names the sample size.",
+      "source": "public/shared/reports.js and public/shared/report-kit.js",
+      "missing": "null when it was not stored; the page then says 'Not recorded' or shows a dash",
+      "aggregation": "See docs/REPORTS.md"
     }
   ]
 }
