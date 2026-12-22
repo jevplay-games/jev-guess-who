@@ -2,13 +2,17 @@ import {buildCandidates,fallbackAction,POLICY_VERSION} from '../public/shared/st
 import {actionId} from '../public/shared/rules.js';
 import {boundedText,canonical,sha256} from './security.js';
 export const PROMPT_VERSION='choice-1';
+const RULES_TEXT='Ask one yes/no trait question OR make one final guess. A wrong final guess immediately loses. Both secrets are independently uniform. Select a legal action to maximize your chance of winning the race. Never infer identity from names.';
+const INSTRUCTIONS='Select the best action under the rules and supplied computed evidence. Search probabilities are estimates; selection confidence is not a game outcome probability.';
+/** The exact request body for an already computed shortlist. Reports rebuild a stored request from it and compare the hash. */
+export function requestPayload(view,candidates,difficulty,model) {
+  const state={rules:RULES_TEXT,...view,difficulty};
+  const criteria=Object.fromEntries(candidates.map(c=>[c.id,difficulty==='easy'?{question:c.label}:c]));
+  return {model,state,questions:{action:{type:'choice',instructions:INSTRUCTIONS,criteria}}};
+}
 export function buildRequest(view,difficulty,model) {
   const {candidates,search}=buildCandidates(view,difficulty);
-  const state={rules:'Ask one yes/no trait question OR make one final guess. A wrong final guess immediately loses. Both secrets are independently uniform. Select a legal action to maximize your chance of winning the race. Never infer identity from names.',
-    ...view,difficulty};
-  const criteria=Object.fromEntries(candidates.map(c=>[c.id,difficulty==='easy'?{question:c.label}:c]));
-  const payload={model,state,questions:{action:{type:'choice',instructions:'Select the best action under the rules and supplied computed evidence. Search probabilities are estimates; selection confidence is not a game outcome probability.',criteria}}};
-  return {payload,candidates,search};
+  return {payload:requestPayload(view,candidates,difficulty,model),candidates,search};
 }
 export function validateResponse(data,candidates,model) {
   const answer=data?.answers?.action,keys=candidates.map(c=>c.id).sort();
@@ -24,7 +28,7 @@ export function validateResponse(data,candidates,model) {
   if(!Number.isFinite(answer.confidence)||answer.confidence<0||answer.confidence>1)fail('confidence_range');
   const max=Math.max(...probs),tied=keys.filter(id=>answer.probabilities[id]===max);
   if(!tied.includes(answer.choice))fail('choice_not_max');
-  return {selected:candidates.find(c=>c.id===tied[0]),probabilities:answer.probabilities,confidence:answer.confidence,
+  return {selected:candidates.find(c=>c.id===tied[0]),choice:answer.choice,probabilities:answer.probabilities,confidence:answer.confidence,
     usage:data.usage&&Number.isInteger(data.usage.input_tokens)&&data.usage.input_tokens>=0&&Number.isInteger(data.usage.output_tokens)&&data.usage.output_tokens>=0?data.usage:null};
 }
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -53,7 +57,7 @@ export async function chooseJevAction(view,config,env,{fetchImpl=fetch}={}) {
       if(data.usage&&Number.isInteger(data.usage.input_tokens)&&data.usage.input_tokens>=0&&Number.isInteger(data.usage.output_tokens)&&data.usage.output_tokens>=0)usage=data.usage;
       const checked=validateResponse(data,candidates,config.model);
       base.attempts.push({attempt:attempt+1,status,latencyMs:performance.now()-start,error:null,usage:checked.usage});
-      return {...base,action:checked.selected.action,actionId:checked.selected.id,source:'jev',selectedFeatures:checked.selected,
+      return {...base,action:checked.selected.action,actionId:checked.selected.id,source:'jev',providerChoice:checked.choice,selectedFeatures:checked.selected,
         confidence:checked.confidence,probabilities:checked.probabilities,latencyMs:performance.now()-started};
     }catch(error){
       reason=controller.signal.aborted?'timeout':['invalid_response','authentication_error','request_schema_error'].includes(error.message)||/^http_\d+$/.test(error.message)?error.message:'network_error';

@@ -25,6 +25,9 @@ Every browser POST requires the correct `Origin`, `Content-Type: application/jso
 | POST `/api/games/:id/advance` | `{}` | One leased Jev/local turn, or 202 pending; no client-selected opponent action |
 | GET `/api/games/:id/replay` | Owner; terminal match | Complete private replay export; never while active |
 | GET `/api/analytics` | Session; optional difficulty/mode/starter/from | Owner-only bounded history and aggregate analytics |
+| GET `/api/reports` | Session; scope (`me`, `world`, `server`, `channel`) and optional difficulty, result, starter, from, to; own scope adds mode, source, place, before; shared scopes add player | Report tables with coverage; see [REPORTS.md](REPORTS.md) |
+| GET `/api/reports/matches/:id/log` | Owner | Every opponent turn, rebuilt from stored events; missing fields are named |
+| POST `/api/reports/matches/:id/evidence` | Owner + CSRF; `{turn,expectedActionId,reason}`; finished match, turn chosen by Jev | One sanitized Jagged file; nothing is stored or sent |
 | GET `/api/leaderboard` | Session; scope/period/difficulty/cursor | World or verified community cohort; up to 50 entries |
 
 There is intentionally **no client score-submission endpoint**, arbitrary SQL endpoint, public private-replay endpoint, admin dashboard endpoint, or browser-supplied guild/channel selection endpoint.

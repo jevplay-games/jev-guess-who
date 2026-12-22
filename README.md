@@ -100,7 +100,20 @@ A missing key, unavailable provider, invalid response, or timeout never silently
 
 ## Analytics entry points
 
-Use the **Analytics** tab for the current match and your stored history. Filter by difficulty, match type, and starter. Download the full report JSON, match-summary CSV, or per-turn CSV. Completed server matches also export a replay JSON.
+The page has two top-level views, **Play** and **Reports**. Reports hides the board and keeps the match in progress; Play returns to it.
+
+| Reports section | What it shows |
+|---|---|
+| Overview | Headline figures with sample sizes, a trend, recent form, endings and cohorts, for My record, the world, or your verified Discord server or channel |
+| Players | Named players with verified ranked results: record, win-rate interval, questions, Jev confidence and latency |
+| Matches | Your own match explorer, with filters and a CSV |
+| Jev log | Your own opponent turns: position, ordered options, probabilities, question text, proposal and move played, timing, errors, and what was not recorded |
+| Questions | Question efficiency, first questions, question usage and final guesses |
+| Full analytics, Leaderboards | The earlier analytics tables and the ranked standings |
+
+From a finished match, a turn that Jev chose can be reported as **Jagged**: pick the better move, say why, read the whole file, then download it. The page never sends it anywhere. [docs/REPORTS.md](docs/REPORTS.md) lists every field the file may hold.
+
+In **Full analytics**, filter by difficulty, match type, and starter. Download the full report JSON, match-summary CSV, or per-turn CSV. Completed server matches also export a replay JSON.
 
 For an operator-only local SQLite export (defaults to the same database file as `npm start`):
 

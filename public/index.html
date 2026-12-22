@@ -16,10 +16,10 @@
   <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
   <link rel="preload" href="/art/card-back.svg" as="image" type="image/svg+xml"><link rel="preload" href="/art/down.svg" as="image" type="image/svg+xml">
   <link rel="stylesheet" href="/brand/brand.css">
-  <link rel="stylesheet" href="/game.css"><script type="module" src="/brand/brand.js"></script><script type="module" src="/game.js"></script>
+  <link rel="stylesheet" href="/game.css"><link rel="stylesheet" href="/reports.css"><script type="module" src="/brand/brand.js"></script><script type="module" src="/game.js"></script>
 </head>
 <body>
-<a class="jv-skip" href="#board">Skip to game</a>
+<a class="jv-skip" id="skip-link" href="#board">Skip to game</a>
 <div class="jv-app">
   <header class="jv-header">
     <a class="jv-brand" href="/" aria-label="jevplay.games home">
@@ -35,16 +35,15 @@
     </button>
   </header>
   <main class="jv-main" id="main">
-  <div class="title-row jv-hero"><div><p class="eyebrow">DEDUCTION LAB / 01</p><h1>Noul <span>Who.</span></h1><p class="subtitle">24 characters. One hidden identity. Make every question count.</p></div></div>
-  <section class="toolbar" aria-label="Game settings">
+  <div class="tabs view-tabs jv-pip-hide" id="view-tabs" role="tablist" aria-label="Views">
+    <button id="tab-play" role="tab" aria-selected="true" aria-controls="panel-play">Play</button>
+    <button id="tab-reports" role="tab" aria-selected="false" aria-controls="panel-reports" tabindex="-1">Reports</button>
+  </div>
+  <div id="play-hero" class="title-row jv-hero"><div><p class="eyebrow">DEDUCTION LAB / 01</p><h1>Noul <span>Who.</span></h1><p class="subtitle">24 characters. One hidden identity. Make every question count.</p></div></div>
+  <section id="play-toolbar" class="toolbar" aria-label="Game settings">
     <button id="new-game" class="primary">New game</button><label class="jv-pip-hide">Difficulty<select id="difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option><option value="jev" selected>Jev</option></select></label><label class="jv-pip-hide">Match type<select id="mode"><option value="practice">Practice · local opponent</option><option value="casual">Casual · online Jev</option><option value="ranked">Ranked · Discord + Jev</option></select></label><span class="mode-badge jv-pip-hide" id="eligibility">Unranked practice</span>
   </section>
   <p id="notice" class="notice" role="alert" hidden></p>
-  <div class="tabs jv-pip-hide" role="tablist" aria-label="Workspace">
-    <button id="tab-play" role="tab" aria-selected="true" aria-controls="panel-play">Play</button>
-    <button id="tab-analytics" role="tab" aria-selected="false" aria-controls="panel-analytics">Analytics</button>
-    <button id="tab-leaderboard" role="tab" aria-selected="false" aria-controls="panel-leaderboard">Leaderboards</button>
-  </div>
   <section id="panel-play" class="jv-first" role="tabpanel" aria-labelledby="tab-play">
     <div class="game-layout">
       <section class="board-panel jv-panel">
@@ -65,6 +64,22 @@
     </div>
     <section class="jv-panel history-panel jv-pip-hide"><div class="section-heading"><h2>Turn history</h2><div><button id="export-turns" class="quiet" disabled>Export turns CSV</button><button id="export-replay" class="quiet" disabled>Export replay JSON</button></div></div><div id="history" class="history"><p class="muted">Your first question starts the story.</p></div></section>
   </section>
+  <section id="panel-reports" class="rp-view" role="tabpanel" aria-labelledby="tab-reports" tabindex="-1" hidden>
+  <div class="tabs rp-tabs" id="report-tabs" role="tablist" aria-label="Report sections">
+    <button id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">Overview</button>
+    <button id="tab-players" role="tab" aria-selected="false" aria-controls="panel-players" tabindex="-1">Players</button>
+    <button id="tab-matches" role="tab" aria-selected="false" aria-controls="panel-matches" tabindex="-1">Matches</button>
+    <button id="tab-log" role="tab" aria-selected="false" aria-controls="panel-log" tabindex="-1">Jev log</button>
+    <button id="tab-game" role="tab" aria-selected="false" aria-controls="panel-game" tabindex="-1">Questions</button>
+    <button id="tab-analytics" role="tab" aria-selected="false" aria-controls="panel-analytics" tabindex="-1">Full analytics</button>
+    <button id="tab-leaderboard" role="tab" aria-selected="false" aria-controls="panel-leaderboard" tabindex="-1">Leaderboards</button>
+  </div>
+  <section id="report-controls" class="jv-panel"><div id="report-filters" class="rp-filters"></div><p id="report-status" class="rp-status" role="status" aria-live="polite"></p></section>
+  <section id="panel-overview" class="jv-panel" role="tabpanel" aria-labelledby="tab-overview"></section>
+  <section id="panel-players" class="jv-panel" role="tabpanel" aria-labelledby="tab-players" hidden></section>
+  <section id="panel-matches" class="jv-panel" role="tabpanel" aria-labelledby="tab-matches" hidden></section>
+  <section id="panel-log" class="jv-panel" role="tabpanel" aria-labelledby="tab-log" hidden></section>
+  <section id="panel-game" class="jv-panel" role="tabpanel" aria-labelledby="tab-game" hidden></section>
   <section id="panel-analytics" role="tabpanel" aria-labelledby="tab-analytics" hidden>
     <section class="jv-panel"><div class="section-heading"><div><p class="eyebrow">MEASURE EVERY DECISION</p><h2>Match & player analytics</h2></div><div><button id="refresh-analytics" class="quiet">Refresh</button><button id="export-analytics" class="quiet">Export analytics JSON</button><button id="export-matches" class="quiet">Export matches CSV</button></div></div>
       <div class="analytics-filters"><label>Difficulty<select id="analytics-difficulty"><option value="all">All difficulties</option><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option><option value="jev">Jev</option></select></label><label>Mode<select id="analytics-mode"><option value="all">All match types</option><option value="practice">Practice</option><option value="casual">Casual</option><option value="ranked">Ranked</option></select></label><label>Starter<select id="analytics-starter"><option value="all">Either starter</option><option value="human">Human first</option><option value="jev">Opponent first</option></select></label></div>
@@ -73,9 +88,10 @@
   </section>
   <section id="panel-leaderboard" role="tabpanel" aria-labelledby="tab-leaderboard" hidden>
     <section class="jv-panel"><div class="section-heading"><div><p class="eyebrow">VERIFIED RESULTS ONLY</p><h2>Leaderboards</h2></div></div>
-      <div class="analytics-filters"><label>Scope<select id="leaderboard-scope"><option value="world">World</option><option value="server">Discord server</option><option value="channel">Discord channel</option></select></label><label>Period<select id="leaderboard-period"><option value="week">This week · UTC</option><option value="all">All retained results</option></select></label><button id="refresh-leaderboard" class="quiet">Refresh</button></div>
-      <p class="muted">Uses the difficulty selected above. Minimum 20 verified games to qualify. Practice and fallback games never enter the rankings.</p><div id="leaderboard-content"></div><button id="leaderboard-more" class="quiet" hidden>Next page</button>
+      <div class="analytics-filters"><label>Scope<select id="leaderboard-scope"><option value="world">World</option><option value="server">Discord server</option><option value="channel">Discord channel</option></select></label><label>Difficulty<select id="leaderboard-difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option><option value="jev" selected>Jev</option></select></label><label>Period<select id="leaderboard-period"><option value="week">This week · UTC</option><option value="all">All retained results</option></select></label><button id="refresh-leaderboard" class="quiet">Refresh</button></div>
+      <p class="muted">Minimum 20 verified games to qualify. Practice and fallback games never enter the rankings.</p><div id="leaderboard-content"></div><button id="leaderboard-more" class="quiet" hidden>Next page</button>
     </section>
+  </section>
   </section>
   <footer class="jv-pip-hide"><p>Jev decides. The engine enforces. Every result has a record.</p><p>Original character set. Independent project; not affiliated with Hasbro, Discord or TypeSafe.</p></footer>
   </main>

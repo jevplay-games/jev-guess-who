@@ -27,6 +27,7 @@ def module_url(path):
     if path in cache:
         return cache[path]
     source = path.read_text()
+    source = re.sub(r"import\((['\"])(\.[^'\"]+)\1\)", lambda m: 'import(' + json.dumps(module_url(path.parent / m.group(2))) + ')', source)
     source = re.sub(r"from\s+(['\"])(\.[^'\"]+)\1", lambda m: 'from ' + json.dumps(module_url(path.parent / m.group(2))), source)
     if path.name == 'game.js':
         source = source.replace('image.src=`/portraits/${c.id}.svg`', 'image.src=window.__PORTRAITS[c.id]')
@@ -102,6 +103,13 @@ def run():
         assert page.locator('#rules-dialog').is_visible()
         page.keyboard.press('Escape')
         checks.append('rules dialog keyboard dismissal')
+        page.locator('#tab-reports').click()
+        page.wait_for_selector('#panel-overview .rp-kpis')
+        assert not page.locator('#board').is_visible()
+        checks.append('Reports hides the board and loads My record')
+        page.locator('#tab-log').click()
+        page.wait_for_selector('#panel-log h2')
+        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
         page.locator('#tab-analytics').click()
         page.wait_for_selector('.kpi-grid')
         assert page.locator('#analytics-content table').count() >= 10
@@ -109,6 +117,8 @@ def run():
         checks.append('analytics tables, cohorts and coverage visible')
         page.screenshot(path=str(REPORTS / 'desktop-analytics.png'), full_page=True)
         page.locator('#tab-play').click()
+        assert page.locator('#board').is_visible() and page.locator('.history-entry').count() >= 2
+        checks.append('Play returns to the same match')
         page.set_viewport_size({'width':390,'height':844})
         assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
         assert page.locator('#board').evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length") == 4
@@ -120,6 +130,8 @@ def run():
         page.wait_for_selector('#result:not([hidden])')
         assert page.locator('#export-replay').is_enabled()
         checks.append('terminal result and replay export become available')
+        page.locator('#tab-reports').click()
+        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
         page.locator('#tab-leaderboard').click()
         page.wait_for_selector('#leaderboard-content table')
         checks.append('world leaderboard loads without fabricating entries')

@@ -176,7 +176,7 @@ Wrangler is optional deployment tooling, not shipped frontend code. Python Playw
 
 ## S. Tests
 
-The delivered test suite covers all 1,152 initialization combinations, duplicate secrets, deterministic play/replay, legality, public projections, equivalent-observation redaction, search budgets, analytics formulas/nulls, CSV injection, provider schema/failure/timeout, OAuth state/signatures/rotation, context redemption, ownership, revisions, lease conflicts, result uniqueness, expiration, scope isolation and pagination. Operations tests cover retained exact-day cohorts, activity identity distinctions and attempts discarded from game state.
+The delivered test suite covers all 1,152 initialization combinations, duplicate secrets, deterministic play/replay, legality, public projections, equivalent-observation redaction, search budgets, analytics formulas/nulls, CSV injection, provider schema/failure/timeout, OAuth state/signatures/rotation, context redemption, ownership, revisions, lease conflicts, result uniqueness, expiration, scope isolation and pagination. Reports tests cover owner-only logs, shared-scope redaction, the evidence allowlist, older records and the Play/Reports switch. Operations tests cover retained exact-day cohorts, activity identity distinctions and attempts discarded from game state.
 
 `reports/VALIDATION.md` records final executable counts. Mocked Discord/Jev responses exercise the integration contracts without claiming live accounts were used. Browser interaction tests support normal HTTP on a user's machine; this build's recorded run used an explicitly documented inline-asset/HTTP-bridge fixture due to environment navigation restrictions.
 

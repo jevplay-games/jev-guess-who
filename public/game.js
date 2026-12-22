@@ -17,7 +17,7 @@ let bearer=null; // set only inside a Discord Activity, where cookies are not se
 let me=null,current=null,busy=false,offline=false,offlineMatch=null,analyticsData=null,lastPending=null,leaderboardCursor=null;
 let exportedOffline=new Set();
 function notice(message=''){ $('notice').textContent=message;$('notice').hidden=!message; }
-const readable={discord_required:'Sign in with Discord to use this feature.',jev_not_configured:'The Jev API key is not configured. Choose Practice to play the local opponent.',active_ranked_match:'Finish or resume your existing ranked match first.',fresh_discord_context_required:'Launch /play-jev from the relevant Discord channel to establish fresh context.',csrf_rejected:'Your session changed. Use Refresh / reconnect.',stale_revision:'The match changed in another request or tab. Use Refresh / reconnect.',rate_limit:'Request limit reached. Retry after the cooldown.',session_required:'Your session expired. Use Refresh / reconnect.',discord_not_configured:'Discord credentials have not been configured by the host.',internal_error:'The server had a problem.'};
+const readable={discord_required:'Sign in with Discord to use this feature.',jev_not_configured:'The Jev API key is not configured. Choose Practice to play the local opponent.',active_ranked_match:'Finish or resume your existing ranked match first.',fresh_discord_context_required:'Launch /play-jev from the relevant Discord channel to establish fresh context.',csrf_rejected:'Your session changed. Use Refresh / reconnect.',stale_revision:'The match changed in another request or tab. Use Refresh / reconnect.',rate_limit:'Request limit reached. Retry after the cooldown.',session_required:'Your session expired. Use Refresh / reconnect.',discord_not_configured:'Discord credentials have not been configured by the host.',internal_error:'The server had a problem.',match_not_found:'That match is not stored under your account.',evidence_unavailable_until_finished:'Finish this match first.',not_a_jev_decision:'Jev did not choose this move, so it cannot be reported as a Jev decision.',expected_move_not_legal:'Choose a move that was legal at that turn.',expected_move_is_the_move_played:'Choose a different move from the one that was played.',reason_too_short:'Write at least 10 characters, not counting private details that are cut.'};
 async function api(url,{method='GET',body}={}) {
   const response=await fetch(url,{method,credentials:'same-origin',headers:{...(bearer?{Authorization:`Bearer ${bearer}`}:{}),...(method==='POST'?{'Content-Type':'application/json','X-CSRF-Token':me?.csrf||''}:{})},...(body?{body:JSON.stringify(body)}:{})});
   let data;try{data=await response.json();}catch{throw Error('The server returned an unreadable response.');}
@@ -33,18 +33,31 @@ function setting(key,fallback){try{return localStorage.getItem('gw:'+key)??fallb
 function saveBlob(name,text,type='application/json') {
   const url=URL.createObjectURL(new Blob([text],{type})),a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function activate(tab){
-  for(const name of ['play','analytics','leaderboard']){$(`tab-${name}`).setAttribute('aria-selected',String(name===tab));$(`panel-${name}`).hidden=name!==tab;}
-  if(tab==='analytics')loadAnalytics().catch(e=>notice(e.message));
-  if(tab==='leaderboard')loadLeaderboard(false).catch(e=>notice(e.message));
+// Two top-level views. Reports hides the board but never touches `current`, so Play returns to the same match.
+const SECTIONS=['overview','players','matches','log','game','analytics','leaderboard'];
+let reports=null,section='overview';
+function select(names,chosen){for(const name of names){const tab=$(`tab-${name}`),on=name===chosen;tab.setAttribute('aria-selected',String(on));tab.setAttribute('tabindex',on?'0':'-1');$(`panel-${name}`).hidden=!on;}}
+function showView(view){
+  const play=view==='play';select(['play','reports'],view);$('play-hero').hidden=$('play-toolbar').hidden=!play;
+  $('skip-link').setAttribute('href',play?'#board':'#panel-reports');$('skip-link').textContent=play?'Skip to game':'Skip to reports';
+  if(!play)openSection(section,true).catch(e=>notice(e.message));
 }
-for(const name of ['play','analytics','leaderboard'])$(`tab-${name}`).addEventListener('click',()=>activate(name));
-document.querySelector('[role=tablist]').addEventListener('keydown',event=>{
+async function openSection(name,fresh=false,keepLog=false){
+  section=name;select(SECTIONS,name);const own=['analytics','leaderboard'].includes(name);$('report-controls').hidden=own;
+  if(name==='analytics')return loadAnalytics();
+  if(name==='leaderboard')return loadLeaderboard(false);
+  if(!reports){const {startReports}=await import('./report-setup.js');reports??=startReports({api,saveBlob,offline:()=>offline,offlineReports:()=>offlineRows(),open:(next,keep)=>openSection(next,false,keep)});}
+  if(section!==name)return; // the player moved on while the module loaded
+  if(fresh)reports.state.key=null;
+  await reports.open(name,keepLog);
+}
+function tabKeys(list,names,open){$(list).addEventListener('keydown',event=>{
   if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-  const tabs=['play','analytics','leaderboard'],currentIndex=tabs.findIndex(name=>$(`tab-${name}`)===document.activeElement);
-  const i=event.key==='Home'?0:event.key==='End'?2:(currentIndex+(event.key==='ArrowRight'?1:2))%3;
-  event.preventDefault();$(`tab-${tabs[i]}`).focus();activate(tabs[i]);
-});
+  const at=names.findIndex(name=>$(`tab-${name}`)===document.activeElement),i=event.key==='Home'?0:event.key==='End'?names.length-1:(at+(event.key==='ArrowRight'?1:names.length-1))%names.length;
+  event.preventDefault();$(`tab-${names[i]}`).focus();open(names[i]);
+});for(const name of names)$(`tab-${name}`).addEventListener('click',()=>open(name));}
+tabKeys('view-tabs',['play','reports'],showView);
+tabKeys('report-tabs',SECTIONS,name=>openSection(name).catch(e=>notice(e.message)));
 async function confirm(title,detail) {
   $('confirm-title').textContent=title;$('confirm-detail').textContent=detail;
   const dialog=$('confirm-dialog');dialog.returnValue='cancel';dialog.showModal();
@@ -217,7 +230,7 @@ async function startGame(){
   if(current?.phase==='active'&&current.mode==='ranked')throw Error('Resume or finish your active ranked match before starting another.');
   if(offline){offlineStart(difficulty);notice('Offline practice: a local heuristic, not Jev. Results remain in this browser.');}
   else current=await api('/api/games',{method:'POST',body:{gameId:GAME_ID,difficulty,mode,requestId:crypto.randomUUID()}});
-  activate('play');render();await progressOpponent();
+  render();await progressOpponent();
 }
 $('new-game').addEventListener('click',()=>guarded(startGame));
 /* Auto-start: the board is playable as soon as the page is, with no click.
@@ -302,9 +315,10 @@ function renderAnalytics(){
   if(currentReport?.events?.length){const details=el('details');details.append(el('summary','Full per-turn analytics · current match'));const rows=decisionRows(currentReport.events);const columns=['sequence','actor','action','beforeCount','afterCount','eliminated','expectedInformationGain','realizedInformationGain','informationGainRegret','wallTurnMs','source','latencyMs','confidence','searchDepth'];details.append(makeTable(columns,rows.map(r=>columns.map(c=>c==='actor'?humanName(r[c]):c==='source'?label(SOURCE_LABELS,r[c]):typeof r[c]==='number'?f(r[c]):r[c]))));container.append(details);}
   container.append(el('h3','Interpretation and coverage'));s.caveats.forEach(text=>container.append(el('p',text,'muted')));
 }
+function offlineRows(){let matches=[];try{matches=JSON.parse(setting('offline-stats','[]'));}catch{}
+  if(current?.phase==='active')matches.push(current.analytics);return matches;}
 async function loadAnalytics(){
-  if(offline){let matches=[];try{matches=JSON.parse(setting('offline-stats','[]'));}catch{}
-    if(current?.phase==='active')matches.push(current.analytics);
+  if(offline){let matches=offlineRows();
     for(const field of ['difficulty','mode','starter']){const filter=$(`analytics-${field}`).value;if(filter!=='all')matches=matches.filter(m=>m[field]===filter);}
     analyticsData={coverage:{asOf:Date.now(),filtered:matches.length,scanned:matches.length,availableStoredMatches:matches.length,truncated:false},summary:aggregateAnalytics(matches),matches};
   }else {
@@ -324,7 +338,7 @@ $('export-matches').addEventListener('click',()=>{
 async function loadLeaderboard(next=false){
   const container=$('leaderboard-content');
   if(offline){container.replaceChildren(el('p','Official leaderboards require the online server. Offline practice never contributes.','muted'));return;}
-  const params=new URLSearchParams({scope:$('leaderboard-scope').value,period:$('leaderboard-period').value,difficulty:$('difficulty').value});
+  const params=new URLSearchParams({scope:$('leaderboard-scope').value,period:$('leaderboard-period').value,difficulty:$('leaderboard-difficulty').value});
   if(next&&leaderboardCursor)params.set('cursor',leaderboardCursor);
   const data=await api('/api/leaderboard?'+params);leaderboardCursor=data.nextCursor;
   container.replaceChildren(makeTable(['Rank','Player','Games','Wins','Losses','Win rate','Wilson lower bound'],data.entries.map(e=>[e.provisional?'Provisional':e.rank,e.display_name,e.games,e.wins,e.losses,pct(e.winRate),f(e.ranking_value,4)])));

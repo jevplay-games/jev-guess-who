@@ -13,6 +13,10 @@ class FakeElement {
   focus(){}
   async click(){for(const fn of this.listeners.click??[])await fn({target:this,preventDefault(){}});}
 }
+/** All text under an element, and the first control whose own text or label matches: what a player could read or press. */
+export const textOf=node=>[node.textContent,...node.children.map(textOf)].filter(Boolean).join(' ');
+export const walk=node=>[node,...node.children.flatMap(walk)];
+export const press=(root,match)=>{const found=walk(root).find(n=>n.tagName==='BUTTON'&&(match.test(textOf(n))||match.test(n.attributes['aria-label']??'')));if(!found)throw Error(`no button ${match}`);return found.click();};
 const memory=seed=>{const map=new Map(Object.entries(seed));return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k)};};
 let loads=0;
 /** Opens the page once. `fetch` receives a path and options; resolves when `ready($)` is true or fails after 5 s. */
@@ -20,7 +24,7 @@ export async function openPage(t,{fetch,ready,search='',session={}}){
   const elements=new Map(),$=id=>{if(!elements.has(id))elements.set(id,new FakeElement());return elements.get(id);};
   $('show-eliminated').checked=true;
   const globals={HTMLElement:FakeElement,localStorage:memory({}),sessionStorage:memory(session),location:{search,hash:'',pathname:'/'},history:{replaceState(){}},fetch,
-    document:{getElementById:$,createElement:tag=>new FakeElement(tag),createElementNS:(_,tag)=>new FakeElement(tag),querySelector:$,activeElement:null,body:new FakeElement('body')}};
+    document:{getElementById:$,createElement:tag=>new FakeElement(tag),createElementNS:(_,tag)=>new FakeElement(tag),createTextNode:text=>Object.assign(new FakeElement('#text'),{textContent:text}),querySelector:$,activeElement:null,body:new FakeElement('body')}};
   const before=Object.fromEntries(Object.keys(globals).map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
   for(const [k,value] of Object.entries(globals))Object.defineProperty(globalThis,k,{value,configurable:true,writable:true});
   t.after(()=>{for(const [k,d] of Object.entries(before))d?Object.defineProperty(globalThis,k,d):delete globalThis[k];});
