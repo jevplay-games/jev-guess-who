@@ -1,8 +1,8 @@
 {
-  "syntaxModules": 41,
+  "syntaxModules": 51,
   "rosterValid": true,
-  "publicGzipBytes": 126848,
-  "publicJavaScriptGzipBytes": 28472,
+  "publicGzipBytes": 149896,
+  "publicJavaScriptGzipBytes": 49086,
   "budgets": {
     "javaScript": 60000,
     "allPublicAssets": 150000
@@ -10,43 +10,43 @@
   "assets": [
     {
       "path": "public/activity.js",
-      "bytes": 768,
-      "gzipBytes": 441
+      "bytes": 1114,
+      "gzipBytes": 616
     },
     {
       "path": "public/art/card-back.svg",
       "bytes": 561,
-      "gzipBytes": 309
+      "gzipBytes": 312
     },
     {
       "path": "public/art/down.svg",
       "bytes": 297,
-      "gzipBytes": 192
+      "gzipBytes": 193
     },
     {
       "path": "public/brand/OFL-VT323.txt",
       "bytes": 4367,
-      "gzipBytes": 1954
+      "gzipBytes": 1966
     },
     {
       "path": "public/brand/OFL.txt",
       "bytes": 4380,
-      "gzipBytes": 1957
+      "gzipBytes": 1969
     },
     {
       "path": "public/brand/apple-touch-icon.png",
       "bytes": 1978,
-      "gzipBytes": 1862
+      "gzipBytes": 1874
     },
     {
       "path": "public/brand/brand.css",
-      "bytes": 24879,
-      "gzipBytes": 8191
+      "bytes": 27517,
+      "gzipBytes": 9221
     },
     {
       "path": "public/brand/brand.js",
-      "bytes": 3484,
-      "gzipBytes": 1408
+      "bytes": 6139,
+      "gzipBytes": 2422
     },
     {
       "path": "public/brand/favicon-32.png",
@@ -56,22 +56,22 @@
     {
       "path": "public/brand/icon.svg",
       "bytes": 719,
-      "gzipBytes": 354
+      "gzipBytes": 357
     },
     {
       "path": "public/brand/inter-var.woff2",
       "bytes": 36716,
-      "gzipBytes": 36736
+      "gzipBytes": 36734
     },
     {
       "path": "public/brand/mark.svg",
       "bytes": 719,
-      "gzipBytes": 354
+      "gzipBytes": 357
     },
     {
       "path": "public/brand/result-draw.svg",
       "bytes": 1384,
-      "gzipBytes": 476
+      "gzipBytes": 478
     },
     {
       "path": "public/brand/result-loss.svg",
@@ -81,7 +81,7 @@
     {
       "path": "public/brand/result-win.svg",
       "bytes": 1350,
-      "gzipBytes": 479
+      "gzipBytes": 480
     },
     {
       "path": "public/brand/vt323.woff2",
@@ -90,178 +90,203 @@
     },
     {
       "path": "public/game.css",
-      "bytes": 21597,
-      "gzipBytes": 5922
+      "bytes": 21614,
+      "gzipBytes": 5925
     },
     {
       "path": "public/game.js",
-      "bytes": 35240,
-      "gzipBytes": 12200
+      "bytes": 38474,
+      "gzipBytes": 13436
     },
     {
       "path": "public/index.html",
-      "bytes": 12707,
-      "gzipBytes": 4223
+      "bytes": 14696,
+      "gzipBytes": 4478
     },
     {
       "path": "public/portraits/c01.svg",
       "bytes": 2607,
-      "gzipBytes": 697
+      "gzipBytes": 689
     },
     {
       "path": "public/portraits/c02.svg",
       "bytes": 2884,
-      "gzipBytes": 738
+      "gzipBytes": 729
     },
     {
       "path": "public/portraits/c03.svg",
       "bytes": 2305,
-      "gzipBytes": 632
+      "gzipBytes": 630
     },
     {
       "path": "public/portraits/c04.svg",
       "bytes": 2940,
-      "gzipBytes": 749
+      "gzipBytes": 746
     },
     {
       "path": "public/portraits/c05.svg",
       "bytes": 2518,
-      "gzipBytes": 669
+      "gzipBytes": 666
     },
     {
       "path": "public/portraits/c06.svg",
       "bytes": 2250,
-      "gzipBytes": 619
+      "gzipBytes": 617
     },
     {
       "path": "public/portraits/c07.svg",
       "bytes": 2293,
-      "gzipBytes": 632
+      "gzipBytes": 630
     },
     {
       "path": "public/portraits/c08.svg",
       "bytes": 2332,
-      "gzipBytes": 641
+      "gzipBytes": 635
     },
     {
       "path": "public/portraits/c09.svg",
       "bytes": 2751,
-      "gzipBytes": 721
+      "gzipBytes": 718
     },
     {
       "path": "public/portraits/c10.svg",
       "bytes": 2777,
-      "gzipBytes": 714
+      "gzipBytes": 704
     },
     {
       "path": "public/portraits/c11.svg",
       "bytes": 2812,
-      "gzipBytes": 716
+      "gzipBytes": 714
     },
     {
       "path": "public/portraits/c12.svg",
       "bytes": 2901,
-      "gzipBytes": 748
+      "gzipBytes": 741
     },
     {
       "path": "public/portraits/c13.svg",
       "bytes": 2709,
-      "gzipBytes": 693
+      "gzipBytes": 687
     },
     {
       "path": "public/portraits/c14.svg",
       "bytes": 2942,
-      "gzipBytes": 749
+      "gzipBytes": 740
     },
     {
       "path": "public/portraits/c15.svg",
       "bytes": 2775,
-      "gzipBytes": 730
+      "gzipBytes": 722
     },
     {
       "path": "public/portraits/c16.svg",
       "bytes": 2242,
-      "gzipBytes": 614
+      "gzipBytes": 608
     },
     {
       "path": "public/portraits/c17.svg",
       "bytes": 2854,
-      "gzipBytes": 729
+      "gzipBytes": 723
     },
     {
       "path": "public/portraits/c18.svg",
       "bytes": 2901,
-      "gzipBytes": 750
+      "gzipBytes": 742
     },
     {
       "path": "public/portraits/c19.svg",
       "bytes": 2344,
-      "gzipBytes": 660
+      "gzipBytes": 658
     },
     {
       "path": "public/portraits/c20.svg",
       "bytes": 2376,
-      "gzipBytes": 656
+      "gzipBytes": 651
     },
     {
       "path": "public/portraits/c21.svg",
       "bytes": 2734,
-      "gzipBytes": 687
+      "gzipBytes": 685
     },
     {
       "path": "public/portraits/c22.svg",
       "bytes": 2349,
-      "gzipBytes": 657
+      "gzipBytes": 649
     },
     {
       "path": "public/portraits/c23.svg",
       "bytes": 2734,
-      "gzipBytes": 724
+      "gzipBytes": 720
     },
     {
       "path": "public/portraits/c24.svg",
       "bytes": 2397,
-      "gzipBytes": 638
+      "gzipBytes": 632
+    },
+    {
+      "path": "public/report-setup.js",
+      "bytes": 2861,
+      "gzipBytes": 1403
+    },
+    {
+      "path": "public/reports.css",
+      "bytes": 4045,
+      "gzipBytes": 1226
+    },
+    {
+      "path": "public/reports.js",
+      "bytes": 25444,
+      "gzipBytes": 9075
     },
     {
       "path": "public/shared/analytics.js",
       "bytes": 12793,
-      "gzipBytes": 3925
+      "gzipBytes": 3918
     },
     {
       "path": "public/shared/match-labels.js",
       "bytes": 1089,
-      "gzipBytes": 574
+      "gzipBytes": 572
     },
     {
       "path": "public/shared/operations-analytics.js",
       "bytes": 4020,
-      "gzipBytes": 1595
+      "gzipBytes": 1593
     },
     {
       "path": "public/shared/question-parse.js",
       "bytes": 4977,
-      "gzipBytes": 2165
+      "gzipBytes": 2147
+    },
+    {
+      "path": "public/shared/report-kit.js",
+      "bytes": 11863,
+      "gzipBytes": 4125
+    },
+    {
+      "path": "public/shared/reports.js",
+      "bytes": 9395,
+      "gzipBytes": 3597
     },
     {
       "path": "public/shared/roster.js",
       "bytes": 8329,
-      "gzipBytes": 1534
+      "gzipBytes": 1535
     },
     {
       "path": "public/shared/rules.js",
       "bytes": 5150,
-      "gzipBytes": 1791
+      "gzipBytes": 1796
     },
     {
       "path": "public/shared/strategy.js",
       "bytes": 7447,
-      "gzipBytes": 2839
+      "gzipBytes": 2851
     },
     {
       "path": "public/vendor/discord-embedded-app-sdk.js",
       "bytes": 158033,
-      "gzipBytes": 47470,
+      "gzipBytes": 47849,
       "lazyVendored": true
     }
   ],

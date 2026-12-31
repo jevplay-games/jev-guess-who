@@ -115,3 +115,24 @@ Other fixes, checked with Playwright at 320, 390, 768 and 1440 (no Jev key; non-
 - **O2:** the "Unavailable / incomplete" KPI stays inside its card.
 
 `npm run check`: public assets **126,848 of 150,000** bytes gzip, JavaScript **28,472 of 60,000**.
+
+## Play and Reports views, Jev log and Jagged files (2026-12-22)
+
+`npm test`: **135 passed; 0 failed** (`unit-tests.tap`), 15 of them new in `tests/reports.test.mjs`. They run the real server handler, a SQLite database and the real page scripts on a small stand-in page, with a mocked TypeSafe provider. They cover:
+- the owner's record, filters, and paging past 500 matches without a gap;
+- named players in the world, server and channel scopes with no match, turn, account or place id, and refusal without fresh Discord context;
+- 404 for another player's log or file, and 403 without a CSRF token;
+- the exact fields of a Jagged file, made from a record seeded with private ids, a key, provider dumps and free text;
+- refusal for local, forced and fallback moves, for matches in progress, and for moves that were not legal;
+- turns stored before newer fields existed, and the pre-rename replay fixture;
+- opening Reports, inspecting a turn, reviewing a file, and returning to the same match.
+
+`npm run check` passes; `static-check.log` has the sizes. The recorded budget is close to its limit, so the next page addition will need a trim.
+
+The first real run of `tests/browser.py` stopped at **Ask**, because the test never typed a question. It now fills the box with the first open question and waits for the next turn. That corrected version has not been run here, because no browser was available.
+
+The leaderboard no longer returns other players' Discord account ids, and a Reports player code works only in the scope and place it was made for. Both have tests.
+
+Not checked here: layout in a real browser at any width, a screen reader, live TypeSafe or Discord traffic, Cloudflare Workers and D1.
+
+Follow-up: rows from an allowed scope used to stay visible after the next scope was refused. Changing scope or a filter clears every section at once, a refused scope leaves no earlier rows behind, and a late answer to an earlier request is dropped. The leaderboard does the same. The regression test in `tests/reports.test.mjs` fails on the earlier code.

@@ -17,7 +17,7 @@ let bearer=null; // set only inside a Discord Activity, where cookies are not se
 let me=null,current=null,busy=false,offline=false,offlineMatch=null,analyticsData=null,lastPending=null,leaderboardCursor=null;
 let exportedOffline=new Set();
 function notice(message=''){ $('notice').textContent=message;$('notice').hidden=!message; }
-const readable={discord_required:'Sign in with Discord to use this feature.',jev_not_configured:'The Jev API key is not configured. Choose Practice to play the local opponent.',active_ranked_match:'Finish or resume your existing ranked match first.',fresh_discord_context_required:'Launch /play-jev from the relevant Discord channel to establish fresh context.',csrf_rejected:'Your session changed. Use Refresh / reconnect.',stale_revision:'The match changed in another request or tab. Use Refresh / reconnect.',rate_limit:'Request limit reached. Retry after the cooldown.',session_required:'Your session expired. Use Refresh / reconnect.',discord_not_configured:'Discord credentials have not been configured by the host.'};
+const readable={discord_required:'Sign in with Discord to use this feature.',jev_not_configured:'The Jev API key is not configured. Choose Practice to play the local opponent.',active_ranked_match:'Finish or resume your existing ranked match first.',fresh_discord_context_required:'Launch /play-jev from the relevant Discord channel to establish fresh context.',csrf_rejected:'Your session changed. Use Refresh / reconnect.',stale_revision:'The match changed in another request or tab. Use Refresh / reconnect.',rate_limit:'Request limit reached. Retry after the cooldown.',session_required:'Your session expired. Use Refresh / reconnect.',discord_not_configured:'Discord credentials have not been configured by the host.',internal_error:'The server had a problem.',match_not_found:'That match is not stored under your account.',evidence_unavailable_until_finished:'Finish this match first.',not_a_jev_decision:'Jev did not choose this move, so it cannot be reported as a Jev decision.',expected_move_not_legal:'Choose a move that was legal at that turn.',expected_move_is_the_move_played:'Choose a different move from the one that was played.',reason_too_short:'Write at least 10 characters, not counting private details that are cut.'};
 async function api(url,{method='GET',body}={}) {
   const response=await fetch(url,{method,credentials:'same-origin',headers:{...(bearer?{Authorization:`Bearer ${bearer}`}:{}),...(method==='POST'?{'Content-Type':'application/json','X-CSRF-Token':me?.csrf||''}:{})},...(body?{body:JSON.stringify(body)}:{})});
   let data;try{data=await response.json();}catch{throw Error('The server returned an unreadable response.');}
@@ -33,18 +33,31 @@ function setting(key,fallback){try{return localStorage.getItem('gw:'+key)??fallb
 function saveBlob(name,text,type='application/json') {
   const url=URL.createObjectURL(new Blob([text],{type})),a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function activate(tab){
-  for(const name of ['play','analytics','leaderboard']){$(`tab-${name}`).setAttribute('aria-selected',String(name===tab));$(`panel-${name}`).hidden=name!==tab;}
-  if(tab==='analytics')loadAnalytics().catch(e=>notice(e.message));
-  if(tab==='leaderboard')loadLeaderboard(false).catch(e=>notice(e.message));
+// Two top-level views. Reports hides the board but never touches `current`, so Play returns to the same match.
+const SECTIONS=['overview','players','matches','log','game','analytics','leaderboard'];
+let reports=null,section='overview';
+function select(names,chosen){for(const name of names){const tab=$(`tab-${name}`),on=name===chosen;tab.setAttribute('aria-selected',String(on));tab.setAttribute('tabindex',on?'0':'-1');$(`panel-${name}`).hidden=!on;}}
+function showView(view){
+  const play=view==='play';select(['play','reports'],view);$('play-hero').hidden=$('play-toolbar').hidden=!play;
+  $('skip-link').setAttribute('href',play?'#board':'#panel-reports');$('skip-link').textContent=play?'Skip to game':'Skip to reports';
+  if(!play)openSection(section,true).catch(e=>notice(e.message));
 }
-for(const name of ['play','analytics','leaderboard'])$(`tab-${name}`).addEventListener('click',()=>activate(name));
-document.querySelector('[role=tablist]').addEventListener('keydown',event=>{
+async function openSection(name,fresh=false,keepLog=false){
+  section=name;select(SECTIONS,name);const own=['analytics','leaderboard'].includes(name);$('report-controls').hidden=own;
+  if(name==='analytics')return loadAnalytics();
+  if(name==='leaderboard')return loadLeaderboard(false);
+  if(!reports){const {startReports}=await import('./report-setup.js');reports??=startReports({api,saveBlob,offline:()=>offline,offlineReports:()=>offlineRows(),open:(next,keep)=>openSection(next,false,keep)});}
+  if(section!==name)return; // the player moved on while the module loaded
+  if(fresh)reports.state.key=null;
+  await reports.open(name,keepLog);
+}
+function tabKeys(list,names,open){$(list).addEventListener('keydown',event=>{
   if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-  const tabs=['play','analytics','leaderboard'],currentIndex=tabs.findIndex(name=>$(`tab-${name}`)===document.activeElement);
-  const i=event.key==='Home'?0:event.key==='End'?2:(currentIndex+(event.key==='ArrowRight'?1:2))%3;
-  event.preventDefault();$(`tab-${tabs[i]}`).focus();activate(tabs[i]);
-});
+  const at=names.findIndex(name=>$(`tab-${name}`)===document.activeElement),i=event.key==='Home'?0:event.key==='End'?names.length-1:(at+(event.key==='ArrowRight'?1:names.length-1))%names.length;
+  event.preventDefault();$(`tab-${names[i]}`).focus();open(names[i]);
+});for(const name of names)$(`tab-${name}`).addEventListener('click',()=>open(name));}
+tabKeys('view-tabs',['play','reports'],showView);
+tabKeys('report-tabs',SECTIONS,name=>openSection(name).catch(e=>notice(e.message)));
 async function confirm(title,detail) {
   $('confirm-title').textContent=title;$('confirm-detail').textContent=detail;
   const dialog=$('confirm-dialog');dialog.returnValue='cancel';dialog.showModal();
@@ -217,21 +230,29 @@ async function startGame(){
   if(current?.phase==='active'&&current.mode==='ranked')throw Error('Resume or finish your active ranked match before starting another.');
   if(offline){offlineStart(difficulty);notice('Offline practice: a local heuristic, not Jev. Results remain in this browser.');}
   else current=await api('/api/games',{method:'POST',body:{gameId:GAME_ID,difficulty,mode,requestId:crypto.randomUUID()}});
-  activate('play');render();await progressOpponent();
+  render();await progressOpponent();
 }
 $('new-game').addEventListener('click',()=>guarded(startGame));
 /* Auto-start: the board is playable as soon as the page is, with no click.
    Returns early if a game is already live, because initialize() has just
    resumed any active match -- so a reload rejoins rather than opening a second
-   one, and the ranked guard above still applies.
-   Ranked needs a signed-in Discord account AND hosted Jev; anything less falls
-   back to casual, or to practice offline, so an auto-started game is never
-   relabeled as Jev and never claims a rank the player could not claim by hand. */
+   one. A match that ended or expired while the player was away does not count.
+   It always opens practice: loading a page must never call the paid Jev provider
+   (an opponent-first casual match would) or open a ranked match, which counts as
+   a loss when it expires. Casual and ranked start only from New game.
+   If the server refuses to open a match, the same practice runs in this browser.
+   A failure that may have created one (no answer, or a 5xx) is not covered up:
+   Refresh / reconnect finds out and resumes it. */
 async function autoStart(){
-  if(current&&current.phase!=='complete')return;
-  if(!offline)$('mode').value=me?.user&&me?.jevConfigured?'ranked':me?.jevConfigured?'casual':'practice';
-  await guarded(startGame);
+  if(busy||current?.phase==='active')return;
+  current=null;$('mode').value='practice';let failure=null;
+  await guarded(()=>startGame().catch(error=>{failure=error;throw error;}));
+  if(current)return;
+  if(!(failure?.status<500)){notice('The match may have started, but the server did not confirm it. Use Refresh / reconnect.');return;}
+  goOffline();await guarded(startGame);
+  notice(`The server could not start a match. ${$('notice').textContent} Reload to reconnect.`);
 }
+function goOffline(){offline=true;$('login').disabled=true;$('mode').value='practice';$('mode').disabled=true;}
 $('resume').addEventListener('click',()=>guarded(async()=>{
   if(offline){await progressOpponent();return;}
   me=await api('/api/me');
@@ -294,9 +315,10 @@ function renderAnalytics(){
   if(currentReport?.events?.length){const details=el('details');details.append(el('summary','Full per-turn analytics · current match'));const rows=decisionRows(currentReport.events);const columns=['sequence','actor','action','beforeCount','afterCount','eliminated','expectedInformationGain','realizedInformationGain','informationGainRegret','wallTurnMs','source','latencyMs','confidence','searchDepth'];details.append(makeTable(columns,rows.map(r=>columns.map(c=>c==='actor'?humanName(r[c]):c==='source'?label(SOURCE_LABELS,r[c]):typeof r[c]==='number'?f(r[c]):r[c]))));container.append(details);}
   container.append(el('h3','Interpretation and coverage'));s.caveats.forEach(text=>container.append(el('p',text,'muted')));
 }
+function offlineRows(){let matches=[];try{matches=JSON.parse(setting('offline-stats','[]'));}catch{}
+  if(current?.phase==='active')matches.push(current.analytics);return matches;}
 async function loadAnalytics(){
-  if(offline){let matches=[];try{matches=JSON.parse(setting('offline-stats','[]'));}catch{}
-    if(current?.phase==='active')matches.push(current.analytics);
+  if(offline){let matches=offlineRows();
     for(const field of ['difficulty','mode','starter']){const filter=$(`analytics-${field}`).value;if(filter!=='all')matches=matches.filter(m=>m[field]===filter);}
     analyticsData={coverage:{asOf:Date.now(),filtered:matches.length,scanned:matches.length,availableStoredMatches:matches.length,truncated:false},summary:aggregateAnalytics(matches),matches};
   }else {
@@ -313,42 +335,52 @@ $('export-matches').addEventListener('click',()=>{
   if(!analyticsData)return;const rows=analyticsData.matches.map(m=>({matchId:m.matchId,createdAt:new Date(m.createdAt).toISOString(),mode:m.mode,difficulty:m.difficulty,leagueId:m.leagueId,source:m.source,starter:m.starter,phase:m.phase,winner:m.winner,reason:m.reason,eligible:m.eligible,humanQuestions:m.actors.human.questions,jevQuestions:m.actors.jev.questions,durationMs:m.durationMs,providerAttempts:m.provider.attempts,fallbacks:m.provider.fallbackDecisions,knownInputTokens:m.provider.knownInputTokens,inputCostUsd:m.provider.inputCostUsd}));
   saveBlob('noul-who-matches.csv',csv(rows,Object.keys(rows[0]||{matchId:null})),'text/csv;charset=utf-8');
 });
+let boardTicket=0;
 async function loadLeaderboard(next=false){
-  const container=$('leaderboard-content');
+  const container=$('leaderboard-content'),mine=++boardTicket;container.replaceChildren();$('leaderboard-more').hidden=true;
   if(offline){container.replaceChildren(el('p','Official leaderboards require the online server. Offline practice never contributes.','muted'));return;}
-  const params=new URLSearchParams({scope:$('leaderboard-scope').value,period:$('leaderboard-period').value,difficulty:$('difficulty').value});
+  const params=new URLSearchParams({scope:$('leaderboard-scope').value,period:$('leaderboard-period').value,difficulty:$('leaderboard-difficulty').value});
   if(next&&leaderboardCursor)params.set('cursor',leaderboardCursor);
-  const data=await api('/api/leaderboard?'+params);leaderboardCursor=data.nextCursor;
+  const data=await api('/api/leaderboard?'+params);if(mine!==boardTicket)return;leaderboardCursor=data.nextCursor;
   container.replaceChildren(makeTable(['Rank','Player','Games','Wins','Losses','Win rate','Wilson lower bound'],data.entries.map(e=>[e.provisional?'Provisional':e.rank,e.display_name,e.games,e.wins,e.losses,pct(e.winRate),f(e.ranking_value,4)])));
   $('leaderboard-more').hidden=!leaderboardCursor;
 }
 $('refresh-leaderboard').addEventListener('click',()=>guarded(()=>loadLeaderboard(false)));
+for(const key of ['scope','difficulty','period'])$(`leaderboard-${key}`).addEventListener('change',()=>loadLeaderboard(false).catch(e=>notice(e.message)));
 $('leaderboard-more').addEventListener('click',()=>guarded(()=>loadLeaderboard(true)));
 async function initialize(){
   $('difficulty').value=setting('difficulty','jev');if(!$('difficulty').value)$('difficulty').value='jev';
   $('analysis-toggle').checked=setting('analysis','true')==='true';$('text-mode').checked=setting('text-mode','false')==='true';renderBoard();
   const launch=new URLSearchParams(location.hash.slice(1)).get('launch');
   if(launch){try{sessionStorage.setItem('gw:launch',launch);}catch{}history.replaceState(null,'',location.pathname);}
+  const messages=[]; // shown after the start, because every guarded action clears the notice
   if(new URLSearchParams(location.search).has('frame_id')){
     try{bearer=(await (await import('/activity.js')).signInWithDiscord(api)).token;}
-    catch(error){notice(`Could not sign in through Discord. ${error.message}`);}
+    catch(error){messages.push(`Could not sign in through Discord. ${error.message}`);}
   }
   try{
     me=await api('/api/me');$('identity').textContent=me.user?.name||'Guest';$('login').hidden=!!me.user;$('logout').hidden=!me.user;
     if(!me.discordConfigured)$('login').textContent='Discord setup required';
-    if(me.jevConfigured)$('mode').value='casual';
-    else{const casual=$('mode').querySelector('option[value=casual]');if(casual)casual.textContent='Casual · no Jev key';}
+    if(!me.jevConfigured){const casual=$('mode').querySelector('option[value=casual]');if(casual)casual.textContent='Casual · no Jev key';}
     let token;try{token=sessionStorage.getItem('gw:launch');}catch{}
-    if(token&&me.user){try{await api('/api/context/redeem',{method:'POST',body:{token}});notice('Discord community context verified.');}finally{sessionStorage.removeItem('gw:launch');}}
-    else if(token)notice('Sign in with the Discord account that launched this game to verify community context.');
-    if(me.activeMatchId){current=await api(`/api/games/${me.activeMatchId}`);$('difficulty').value=current.config.difficulty;render();await guarded(progressOpponent);}
+    // A used or expired launch link must not stop the active match below from resuming.
+    if(token&&me.user){try{await api('/api/context/redeem',{method:'POST',body:{token}});messages.push('Discord community context verified.');}catch(error){messages.push(error.message);}finally{sessionStorage.removeItem('gw:launch');}}
+    else if(token)messages.push('Sign in with the Discord account that launched this game to verify community context.');
+    if(me.activeMatchId){
+      try{current=await api(`/api/games/${me.activeMatchId}`);}
+      catch(error){
+        // Starting anything here would hide a match that still exists, so the player retries it instead.
+        if(error.status!==404){notice([...messages,'Your match in progress could not be loaded. Use Refresh / reconnect.'].join(' '));return;}
+      }
+      if(current){$('difficulty').value=current.config.difficulty;$('mode').value=current.mode;render();await guarded(progressOpponent);}
+    }
   }catch(error){
-    // An HTTP authorization/service error is not permission to relabel an existing ranked game.
-    if(error.status){notice(error.message);await autoStart();return;}
-    offline=true;$('login').disabled=true;$('mode').value='practice';$('mode').disabled=true;
-    notice('Offline practice with a local heuristic. No official results can be submitted.');
+    // No session, so nothing is sent to the server: practice here, and any match saved there resumes on a later load.
+    if(error.status)messages.push(`${error.message} Reload to reconnect; a match saved on the server is unchanged.`);
+    goOffline();
   }
   // Outside the try: a server that is down must still leave a playable board.
   await autoStart();
+  if(messages.length)notice([...messages,$('notice').textContent].filter(Boolean).join(' '));
 }
 initialize();
