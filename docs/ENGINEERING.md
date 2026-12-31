@@ -206,9 +206,9 @@ Operational limitations include no hosted alert sink, no account-wide provider c
 
 ## X. Simplification Pass
 
-Excluded: frameworks/build bundlers, UI kits, bot Gateway, WebSockets, queue/cache services, general-purpose game plugins, free-text question understanding, generated chatter, Elo, public replays, custom portraits, achievements, a service worker and marketing trackers.
+Excluded: frameworks/build bundlers, UI kits, bot Gateway, WebSockets, queue/cache services, general-purpose game plugins, free-text question understanding, generated chatter, Elo, public replays, custom portraits, achievements, a service worker and advertising trackers.
 
-Kept because they solve actual boundaries: trusted online turns protect secrets; a separate advance operation permits inference recovery; persisted CAS/leases prevent duplicate turns/results; telemetry supports the expanded analytics requirement; Node's local SQLite adapter makes the source directly runnable without cloud setup. Analytics is descriptive and exportable rather than an additional third-party analytics service.
+Kept because they solve actual boundaries: trusted online turns protect secrets; a separate advance operation permits inference recovery; persisted CAS/leases prevent duplicate turns/results; telemetry supports the expanded analytics requirement; Node's local SQLite adapter makes the source directly runnable without cloud setup. Analytics is descriptive and exportable and stays in this application; the live site separately counts visits and games with Google Analytics ([event plan](GOOGLE-ANALYTICS.md)).
 
 ## Y. MVP Definition
 

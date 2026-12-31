@@ -4,6 +4,9 @@ import {readSession,beginOAuth,completeOAuth,interaction,redeemContext} from './
 import {activityConfig,createActivitySession} from './activity.js';
 import {createMatch,ownedMatch,snapshot,humanAction,advance,personalAnalytics,leaderboard,verifyMatch} from './matches.js';
 import {report,matchLog,evidence} from './reports.js';
+// Google Tag Manager and Analytics, for pages only (docs/GOOGLE-ANALYTICS.md). A Discord Activity loads neither.
+const TAG_HOST='https://www.googletagmanager.com',TAG_HOSTS=`${TAG_HOST} https://*.google-analytics.com`;
+const withTagHosts=csp=>csp.replace("script-src 'self'",`$& ${TAG_HOST}`).replace("img-src 'self' data:",`$& ${TAG_HOSTS}`).replace("connect-src 'self'",`$& ${TAG_HOSTS}`);
 export async function handle(request,env) {
   const url=new URL(request.url),path=url.pathname;
   const store=new Store(env.DB);
@@ -26,6 +29,7 @@ export async function handle(request,env) {
       headers.set('Cache-Control','no-cache');
       // Discord frames an Activity only when it launches the page with frame_id; only Discord may frame it.
       if(url.searchParams.has('frame_id')){headers.delete('X-Frame-Options');headers.set('Content-Security-Policy',headers.get('Content-Security-Policy').replace("frame-ancestors 'none'",ACTIVITY_FRAME_ANCESTORS));}
+      else headers.set('Content-Security-Policy',withTagHosts(headers.get('Content-Security-Policy')));
       return new Response(asset.body,{status:asset.status,headers});
     }
     const method=request.method;

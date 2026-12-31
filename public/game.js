@@ -4,6 +4,7 @@ import {localDecision,questionFeatures} from './shared/strategy.js';
 import {analyzeAction,analyzeMatch,aggregateAnalytics,decisionRows,csv} from './shared/analytics.js';
 import {matchQuestion} from './shared/question-parse.js';
 import {opponentSourceLabel,resultLabel,LAST_ANSWER_PLACEHOLDER,EVIDENCE_PLACEHOLDER} from './shared/match-labels.js';
+import {trackMatch,trackReport,trackExport,loginStarted,loginSettled} from './track.js';
 const $=id=>document.getElementById(id);
 const f=(n,d=2)=>typeof n==='number'&&Number.isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:d}):'—';
 const pct=n=>typeof n==='number'?`${f(n*100,1)}%`:'—';
@@ -31,7 +32,7 @@ async function guarded(fn){if(busy)return;const opener=document.activeElement;bu
 function persistSetting(key,value){try{localStorage.setItem('gw:'+key,String(value));}catch{}}
 function setting(key,fallback){try{return localStorage.getItem('gw:'+key)??fallback;}catch{return fallback;}}
 function saveBlob(name,text,type='application/json') {
-  const url=URL.createObjectURL(new Blob([text],{type})),a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const url=URL.createObjectURL(new Blob([text],{type})),a=el('a');a.href=url;a.download=name;a.click();trackExport(name);setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 // Two top-level views. Reports hides the board but never touches `current`, so Play returns to the same match.
 const SECTIONS=['overview','players','matches','log','game','analytics','leaderboard'];
@@ -40,10 +41,10 @@ function select(names,chosen){for(const name of names){const tab=$(`tab-${name}`
 function showView(view){
   const play=view==='play';select(['play','reports'],view);$('play-hero').hidden=$('play-toolbar').hidden=!play;
   $('skip-link').setAttribute('href',play?'#board':'#panel-reports');$('skip-link').textContent=play?'Skip to game':'Skip to reports';
-  if(!play)openSection(section,true).catch(e=>notice(e.message));
+  if(play)trackReport(null);else openSection(section,true).catch(e=>notice(e.message));
 }
 async function openSection(name,fresh=false,keepLog=false){
-  section=name;select(SECTIONS,name);const own=['analytics','leaderboard'].includes(name);$('report-controls').hidden=own;
+  section=name;select(SECTIONS,name);trackReport(name);const own=['analytics','leaderboard'].includes(name);$('report-controls').hidden=own;
   if(name==='analytics')return loadAnalytics();
   if(name==='leaderboard')return loadLeaderboard(false);
   if(!reports){const {startReports}=await import('./report-setup.js');reports??=startReports({api,saveBlob,offline:()=>offline,offlineReports:()=>offlineRows(),open:(next,keep)=>openSection(next,false,keep)});}
@@ -122,7 +123,7 @@ function render(){
     result.append(el('p',`End reason: ${current.outcome.reason.replaceAll('_',' ')}. Questions: you ${current.questionsAsked.human}, opponent ${current.questionsAsked.jev}.`));
     result.append(el('p',current.eligible?'Verified ranked outcome recorded.':'Unranked result. It does not affect official leaderboards.','muted'));
   }
-  renderControls();
+  renderControls();trackMatch(current,offline);
 }
 const isAskable=id=>!!current?.legalActions.some(a=>a.type==='ask'&&a.predicateId===id);
 function previewQuestion(){
@@ -264,7 +265,7 @@ $('resume').addEventListener('click',()=>guarded(async()=>{
 $('show-eliminated').addEventListener('change',renderBoard);$('text-mode').addEventListener('change',()=>{persistSetting('text-mode',$('text-mode').checked);renderBoard();});
 $('analysis-toggle').addEventListener('change',()=>{persistSetting('analysis',$('analysis-toggle').checked);renderEvidence();});
 $('rules-button').addEventListener('click',()=>$('rules-dialog').showModal());
-$('login').addEventListener('click',()=>{if(!me?.discordConfigured){notice('Discord is not configured on this host. See docs/DEPLOYMENT.md in the project.');return;}location.assign('/api/auth/discord');});
+$('login').addEventListener('click',()=>{if(!me?.discordConfigured){notice('Discord is not configured on this host. See docs/DEPLOYMENT.md in the project.');return;}loginStarted();location.assign('/api/auth/discord');});
 $('logout').addEventListener('click',()=>guarded(async()=>{await api('/api/logout',{method:'POST',body:{}});location.reload();}));
 $('export-turns').addEventListener('click',()=>{
   const rows=decisionRows(current.history);saveBlob(`noul-who-${current.matchId}-turns.csv`,csv(rows,Object.keys(rows[0]||{})),'text/csv;charset=utf-8');
@@ -359,7 +360,7 @@ async function initialize(){
     catch(error){messages.push(`Could not sign in through Discord. ${error.message}`);}
   }
   try{
-    me=await api('/api/me');$('identity').textContent=me.user?.name||'Guest';$('login').hidden=!!me.user;$('logout').hidden=!me.user;
+    me=await api('/api/me');loginSettled(!!me.user);$('identity').textContent=me.user?.name||'Guest';$('login').hidden=!!me.user;$('logout').hidden=!me.user;
     if(!me.discordConfigured)$('login').textContent='Discord setup required';
     if(!me.jevConfigured){const casual=$('mode').querySelector('option[value=casual]');if(casual)casual.textContent='Casual · no Jev key';}
     let token;try{token=sessionStorage.getItem('gw:launch');}catch{}

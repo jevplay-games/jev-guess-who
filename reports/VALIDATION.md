@@ -136,3 +136,11 @@ The leaderboard no longer returns other players' Discord account ids, and a Repo
 Not checked here: layout in a real browser at any width, a screen reader, live TypeSafe or Discord traffic, Cloudflare Workers and D1.
 
 Follow-up: rows from an allowed scope used to stay visible after the next scope was refused. Changing scope or a filter clears every section at once, a refused scope leaves no earlier rows behind, and a late answer to an earlier request is dropped. The leaderboard does the same. The regression test in `tests/reports.test.mjs` fails on the earlier code.
+
+## Google Analytics on the live site (2026-12-31)
+
+`npm test`: **147 passed; 0 failed** (`unit-tests.tap`), 12 of them new in `tests/site-tags.test.mjs`: the loader, the host policy, and each event once from the real page script against the real server handler. Nothing in them contacts Google.
+
+A Playwright run (Chromium) served this build as `guess-who.jevplay.games` from a local server and loaded the published container with collection requests answered locally. Each page load sent one `page_view`, and `game_start`, `game_finish`, `login`, `select_content` and `export_data` were each sent once with their own parameters. Reloads during and after a match repeated nothing, no launch token, name or id was in any request, and a page opened with `frame_id` made no Google request.
+
+`npm run check` passes. The first-load asset budget is now 153,000 bytes gzip (it was 150,000, with 104 bytes left) to fit the loader and the event script.

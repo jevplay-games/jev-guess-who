@@ -1,11 +1,11 @@
 {
-  "syntaxModules": 51,
+  "syntaxModules": 54,
   "rosterValid": true,
-  "publicGzipBytes": 149896,
-  "publicJavaScriptGzipBytes": 49086,
+  "publicGzipBytes": 152359,
+  "publicJavaScriptGzipBytes": 51527,
   "budgets": {
     "javaScript": 60000,
-    "allPublicAssets": 150000
+    "allPublicAssets": 153000
   },
   "assets": [
     {
@@ -95,13 +95,13 @@
     },
     {
       "path": "public/game.js",
-      "bytes": 38474,
-      "gzipBytes": 13436
+      "bytes": 38688,
+      "gzipBytes": 13512
     },
     {
       "path": "public/index.html",
-      "bytes": 14696,
-      "gzipBytes": 4478
+      "bytes": 14743,
+      "gzipBytes": 4500
     },
     {
       "path": "public/portraits/c01.svg",
@@ -282,6 +282,16 @@
       "path": "public/shared/strategy.js",
       "bytes": 7447,
       "gzipBytes": 2851
+    },
+    {
+      "path": "public/site-tags.js",
+      "bytes": 2158,
+      "gzipBytes": 1103
+    },
+    {
+      "path": "public/track.js",
+      "bytes": 2562,
+      "gzipBytes": 1262
     },
     {
       "path": "public/vendor/discord-embedded-app-sdk.js",

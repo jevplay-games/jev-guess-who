@@ -121,7 +121,7 @@ For an operator-only local SQLite export (defaults to the same database file as 
 node scripts/export-analytics.mjs --db=data/noul-who.sqlite --out=reports/operator-export
 ```
 
-This exports aggregate operations, match summaries, and decision CSVs. It does **not** export OAuth credentials, live secrets, seeds, Discord IDs, or display names. Coverage limits and truncation are explicit. [docs/ANALYTICS.md](docs/ANALYTICS.md) defines the metrics, formulas, cohorts, missing values, privacy boundaries, and limitations.
+This exports aggregate operations, match summaries, and decision CSVs. It does **not** export OAuth credentials, live secrets, seeds, Discord IDs, or display names. Coverage limits and truncation are explicit. [docs/ANALYTICS.md](docs/ANALYTICS.md) defines the metrics, formulas, cohorts, missing values, privacy boundaries, and limitations. The live site also counts visits and games with Google Analytics; [docs/GOOGLE-ANALYTICS.md](docs/GOOGLE-ANALYTICS.md) has the event plan, the live Worker and the rollback.
 
 Replays exported before the rename carry the game id `guess-who`; they still verify with `npm run verify -- <file>`.
 
@@ -186,7 +186,7 @@ Review the deployment checklist before exposing ranked play publicly. The code i
 
 ## Contributing
 
-Issues and pull requests are welcome. Run `npm test` and `npm run check` (syntax, roster and the 150 KB gzip asset budget) before opening a pull request, plus `node scripts/portrait-check.mjs` if you touch the portraits (format, palette, size, distinct faces, and hair colours that stay apart under colour-vision deficiency). Keep `public/shared/` free of DOM and I/O, and do not change stored identifiers (match format, rules/roster versions, seed derivation) without a version bump: matches, replays and launch tokens created before the Noul Who rename (game id `guess-who`) must keep verifying. Licensed under the [MIT License](LICENSE).
+Issues and pull requests are welcome. Run `npm test` and `npm run check` (syntax, roster and the 153 KB gzip asset budget) before opening a pull request, plus `node scripts/portrait-check.mjs` if you touch the portraits (format, palette, size, distinct faces, and hair colours that stay apart under colour-vision deficiency). Keep `public/shared/` free of DOM and I/O, and do not change stored identifiers (match format, rules/roster versions, seed derivation) without a version bump: matches, replays and launch tokens created before the Noul Who rename (game id `guess-who`) must keep verifying. Licensed under the [MIT License](LICENSE).
 
 <p align="center">
 <sub>A jevplay.games game · Steward: CompleteTech LLC · MIT licensed<br>

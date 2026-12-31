@@ -10,7 +10,7 @@ vendored into the repository and redistributed under their own licenses.
 - Vendored at: `public/brand/inter-var.woff2`
 - Modified: subset to Latin-1 plus common punctuation and arrows, with the optical-size axis
   pinned at its default (the weight axis is kept, 100-900) so the page stays inside the
-  150,000-byte gzip asset budget. Made with fontTools `varLib.instancer` and `pyftsubset`.
+  153,000-byte gzip asset budget. Made with fontTools `varLib.instancer` and `pyftsubset`.
 - License text: `public/brand/OFL.txt`
 
 ## VT323
