@@ -30,13 +30,15 @@ Every mutation validates session, Origin and CSRF, except signed Discord interac
 
 Discord interaction verification uses the timestamp concatenated with the exact raw body, Ed25519 signatures, timestamp freshness, application identity, guild installation owner, and invocation subject. Launch tokens expire, are signed, are bound to the invoking account, and are single-use. A unique consumption marker guards concurrent redemption so the losing request cannot mutate session context.
 
-Queries are parameterized. Display names are rendered with textContent. No free-text input is passed into the Jev instructions. Browser CSP permits only local scripts/styles/assets and prohibits framing and objects. CSV exports quote data and neutralize formula-like strings.
+Queries are parameterized. Display names are rendered with textContent. No free-text input is passed into the Jev instructions. Browser CSP permits only local scripts/styles/assets, plus the Google Tag Manager and Analytics hosts on pages outside Discord ([GOOGLE-ANALYTICS.md](GOOGLE-ANALYTICS.md)), and prohibits framing and objects. CSV exports quote data and neutralize formula-like strings.
 
 Actions have strict fields, turn legality, revision checks and persisted idempotency keys. Jev turns use a persisted expiring lease. A unique commit token binds state updates to result insertion even when a D1 transaction's conditional update changes zero rows. A unique match-result constraint prevents duplicate awards.
 
 A terminal replay recomputes initialization commitment, action order/answers, masks, outcome, counters and per-action analytics. Accepted live/forced Jev events also rederive the secret-free request and validate recorded decision evidence. File-based replay verification establishes internal consistency only, not server issuance.
 
 Application quotas, bounded bodies, bounded inference attempts and a deterministic fallback limit obvious abuse. Fallback permanently removes ranking eligibility. Each inference attempt is also recorded operationally so discarded responses are not silently excluded from usage diagnostics.
+
+- Reports: turn logs and evidence files are owner-checked on the server (404 for anyone else), shared scopes read only verified per-match summaries, and an evidence file is built from named fields and then checked against the match's private values. `tests/reports.test.mjs` covers each of these with records that hold private ids, keys and provider dumps.
 
 ## What remains a deployment responsibility
 

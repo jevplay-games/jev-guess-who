@@ -25,6 +25,9 @@ Every browser POST requires the correct `Origin`, `Content-Type: application/jso
 | POST `/api/games/:id/advance` | `{}` | One leased Jev/local turn, or 202 pending; no client-selected opponent action |
 | GET `/api/games/:id/replay` | Owner; terminal match | Complete private replay export; never while active |
 | GET `/api/analytics` | Session; optional difficulty/mode/starter/from | Owner-only bounded history and aggregate analytics |
+| GET `/api/reports` | Session; scope (`me`, `world`, `server`, `channel`) and optional difficulty, result, starter, from, to; own scope adds mode, source, place, before; shared scopes add player | Report tables with coverage; see [REPORTS.md](REPORTS.md) |
+| GET `/api/reports/matches/:id/log` | Owner | Every opponent turn, rebuilt from stored events; missing fields are named |
+| POST `/api/reports/matches/:id/evidence` | Owner + CSRF; `{turn,expectedActionId,reason}`; finished match, turn chosen by Jev | One sanitized Jagged file; nothing is stored or sent |
 | GET `/api/leaderboard` | Session; scope/period/difficulty/cursor | World or verified community cohort; up to 50 entries |
 
 There is intentionally **no client score-submission endpoint**, arbitrary SQL endpoint, public private-replay endpoint, admin dashboard endpoint, or browser-supplied guild/channel selection endpoint.
@@ -59,7 +62,7 @@ History includes structured decision evidence, not hidden chain-of-thought. Cand
 
 Community IDs are derived from the authenticated session's unexpired signed launch context. Supplying editable guild/channel query parameters does not change scope. A cursor is signed, expires after five minutes, binds scope/league/week/community, and fixes the result-ID cutoff so subsequent pages do not mix newly inserted results.
 
-Qualified users have at least 20 games. Provisional users follow qualified entries. Ranking uses Wilson lower bound, then wins, then stable user ID. UI speed is not a ranking criterion. Display names are data, never HTML.
+Qualified users have at least 20 games. Provisional users follow qualified entries. Ranking uses Wilson lower bound, then wins, then stable user ID. UI speed is not a ranking criterion. Display names are data, never HTML. Entries carry `isYou` and no Discord account id.
 
 ## Analytics coverage
 

@@ -200,7 +200,9 @@ Exports include JSON summaries, match CSV, per-turn CSV, completed owner replay 
 
 ## 13. Privacy and anti-leak controls
 
-No third-party analytics SDK, cookie-advertising pixel, browser fingerprint, microphone/camera capture, or precise-location telemetry is included. No free-text chat enters the provider state.
+Reports adds world, server, channel and named-player summaries from verified results, and an owner-only turn log. Their scopes, denominators and the fields of an exported Jagged file are in [REPORTS.md](REPORTS.md).
+
+The live site counts visits and games with Google Analytics, loaded through Google Tag Manager ([event plan](GOOGLE-ANALYTICS.md)); match records are not sent to it. No cookie-advertising pixel, browser fingerprint, microphone/camera capture, or precise-location telemetry is included. No free-text chat enters the provider state.
 
 Live secrets remain on the authoritative server. Telemetry does not include live secrets, seeds, user names, Discord IDs, OAuth tokens, IP addresses, launch tokens, or Jev credentials. Actor keys are salted hashes. Changing the operational hashing secret breaks identity continuity and therefore affects retention calculations.
 

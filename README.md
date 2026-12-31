@@ -31,7 +31,7 @@ cd jev-noul-who
 npm start
 ```
 
-Open `http://localhost:8787` in your browser. Choose **Practice · local opponent**, then **New game**. This is explicitly labeled a deterministic local heuristic, not Jev.
+Open `http://localhost:8787` in your browser. A **Practice · local opponent** match starts by itself. This is explicitly labeled a deterministic local heuristic, not Jev.
 
 No `npm install` is needed for the local runtime or unit/API tests.
 
@@ -100,7 +100,20 @@ A missing key, unavailable provider, invalid response, or timeout never silently
 
 ## Analytics entry points
 
-Use the **Analytics** tab for the current match and your stored history. Filter by difficulty, match type, and starter. Download the full report JSON, match-summary CSV, or per-turn CSV. Completed server matches also export a replay JSON.
+The page has two top-level views, **Play** and **Reports**. Reports hides the board and keeps the match in progress; Play returns to it.
+
+| Reports section | What it shows |
+|---|---|
+| Overview | Headline figures with sample sizes, a trend, recent form, endings and cohorts, for My record, the world, or your verified Discord server or channel |
+| Players | Named players with verified ranked results: record, win-rate interval, questions, Jev confidence and latency |
+| Matches | Your own match explorer, with filters and a CSV |
+| Jev log | Your own opponent turns: position, ordered options, probabilities, question text, proposal and move played, timing, errors, and what was not recorded |
+| Questions | Question efficiency, first questions, question usage and final guesses |
+| Full analytics, Leaderboards | The earlier analytics tables and the ranked standings |
+
+From a finished match, a turn that Jev chose can be reported as **Jagged**: pick the better move, say why, read the whole file, then download it. The page never sends it anywhere. [docs/REPORTS.md](docs/REPORTS.md) lists every field the file may hold.
+
+In **Full analytics**, filter by difficulty, match type, and starter. Download the full report JSON, match-summary CSV, or per-turn CSV. Completed server matches also export a replay JSON.
 
 For an operator-only local SQLite export (defaults to the same database file as `npm start`):
 
@@ -108,7 +121,7 @@ For an operator-only local SQLite export (defaults to the same database file as 
 node scripts/export-analytics.mjs --db=data/noul-who.sqlite --out=reports/operator-export
 ```
 
-This exports aggregate operations, match summaries, and decision CSVs. It does **not** export OAuth credentials, live secrets, seeds, Discord IDs, or display names. Coverage limits and truncation are explicit. [docs/ANALYTICS.md](docs/ANALYTICS.md) defines the metrics, formulas, cohorts, missing values, privacy boundaries, and limitations.
+This exports aggregate operations, match summaries, and decision CSVs. It does **not** export OAuth credentials, live secrets, seeds, Discord IDs, or display names. Coverage limits and truncation are explicit. [docs/ANALYTICS.md](docs/ANALYTICS.md) defines the metrics, formulas, cohorts, missing values, privacy boundaries, and limitations. The live site also counts visits and games with Google Analytics; [docs/GOOGLE-ANALYTICS.md](docs/GOOGLE-ANALYTICS.md) has the event plan, the live Worker and the rollback.
 
 Replays exported before the rename carry the game id `guess-who`; they still verify with `npm run verify -- <file>`.
 
@@ -173,7 +186,7 @@ Review the deployment checklist before exposing ranked play publicly. The code i
 
 ## Contributing
 
-Issues and pull requests are welcome. Run `npm test` and `npm run check` (syntax, roster and the 150 KB gzip asset budget) before opening a pull request, plus `node scripts/portrait-check.mjs` if you touch the portraits (format, palette, size, distinct faces, and hair colours that stay apart under colour-vision deficiency). Keep `public/shared/` free of DOM and I/O, and do not change stored identifiers (match format, rules/roster versions, seed derivation) without a version bump: matches, replays and launch tokens created before the Noul Who rename (game id `guess-who`) must keep verifying. Licensed under the [MIT License](LICENSE).
+Issues and pull requests are welcome. Run `npm test` and `npm run check` (syntax, roster and the 153 KB gzip asset budget) before opening a pull request, plus `node scripts/portrait-check.mjs` if you touch the portraits (format, palette, size, distinct faces, and hair colours that stay apart under colour-vision deficiency). Keep `public/shared/` free of DOM and I/O, and do not change stored identifiers (match format, rules/roster versions, seed derivation) without a version bump: matches, replays and launch tokens created before the Noul Who rename (game id `guess-who`) must keep verifying. Licensed under the [MIT License](LICENSE).
 
 <p align="center">
 <sub>A jevplay.games game · Steward: CompleteTech LLC · MIT licensed<br>

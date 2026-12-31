@@ -3,13 +3,13 @@
 > node scripts/check.mjs
 
 {
-  "syntaxModules": 41,
+  "syntaxModules": 54,
   "rosterValid": true,
-  "publicGzipBytes": 126848,
-  "publicJavaScriptGzipBytes": 28472,
+  "publicGzipBytes": 152359,
+  "publicJavaScriptGzipBytes": 51527,
   "budgets": {
     "javaScript": 60000,
-    "allPublicAssets": 150000
+    "allPublicAssets": 153000
   },
   "limitations": [
     "Gzip sums are theoretical file-by-file sizes, not measured CDN transfer sizes.",

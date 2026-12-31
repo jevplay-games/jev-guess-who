@@ -3,6 +3,10 @@ import {HttpError,assert,json,bodyJson,safeHeaders,checkMutation,cookieHeader,sh
 import {readSession,beginOAuth,completeOAuth,interaction,redeemContext} from './discord.js';
 import {activityConfig,createActivitySession} from './activity.js';
 import {createMatch,ownedMatch,snapshot,humanAction,advance,personalAnalytics,leaderboard,verifyMatch} from './matches.js';
+import {report,matchLog,evidence} from './reports.js';
+// Google Tag Manager and Analytics, for pages only (docs/GOOGLE-ANALYTICS.md). A Discord Activity loads neither.
+const TAG_HOST='https://www.googletagmanager.com',TAG_HOSTS=`${TAG_HOST} https://*.google-analytics.com`;
+const withTagHosts=csp=>csp.replace("script-src 'self'",`$& ${TAG_HOST}`).replace("img-src 'self' data:",`$& ${TAG_HOSTS}`).replace("connect-src 'self'",`$& ${TAG_HOSTS}`);
 export async function handle(request,env) {
   const url=new URL(request.url),path=url.pathname;
   const store=new Store(env.DB);
@@ -25,6 +29,7 @@ export async function handle(request,env) {
       headers.set('Cache-Control','no-cache');
       // Discord frames an Activity only when it launches the page with frame_id; only Discord may frame it.
       if(url.searchParams.has('frame_id')){headers.delete('X-Frame-Options');headers.set('Content-Security-Policy',headers.get('Content-Security-Policy').replace("frame-ancestors 'none'",ACTIVITY_FRAME_ANCESTORS));}
+      else headers.set('Content-Security-Policy',withTagHosts(headers.get('Content-Security-Policy')));
       return new Response(asset.body,{status:asset.status,headers});
     }
     const method=request.method;
@@ -42,8 +47,9 @@ export async function handle(request,env) {
       await store.quota(`mutation:${session.token_hash}`,60,60000);
     }
     if(path==='/api/me'&&method==='GET') {
-      const condition=session.user_id?'user_id=?':'owner_session_hash=?',owner=session.user_id||session.token_hash;
-      const active=await store.one(`SELECT id FROM matches WHERE ${condition} AND status='active' ORDER BY created_at DESC LIMIT 1`,owner);
+      // Sign-in carries a browser's guest matches over by session, without a user id, so both owners are searched.
+      // An active ranked match comes first: hidden behind a newer casual one, it would expire into a loss.
+      const active=await store.one(`SELECT id FROM matches WHERE (user_id=? OR (user_id IS NULL AND owner_session_hash=?)) AND status='active' ORDER BY mode='ranked' DESC,created_at DESC LIMIT 1`,session.user_id??null,session.token_hash);
       return json({user:session.user?{id:session.user.discord_id,name:session.user.display_name}:null,csrf:session.csrf,
         discordConfigured:!!(env.DISCORD_CLIENT_ID&&env.DISCORD_CLIENT_SECRET),jevConfigured:!!env.TYPESAFE_API_KEY,
         context:session.context?.expiresAt>Date.now()?session.context:null,activeMatchId:active?.id??null},200,headers);
@@ -67,6 +73,10 @@ export async function handle(request,env) {
       throw new HttpError(405,'method_not_allowed');
     }
     if(path==='/api/analytics'&&method==='GET')return json(await personalAnalytics(store,session,url.searchParams));
+    if(path==='/api/reports'&&method==='GET')return json(await report(store,session,url.searchParams,env));
+    const logged=path.match(/^\/api\/reports\/matches\/([a-zA-Z0-9-]{1,80})\/(log|evidence)$/);
+    if(logged&&logged[2]==='log'&&method==='GET')return json(await matchLog(store,session,logged[1],env));
+    if(logged&&logged[2]==='evidence'&&method==='POST')return json(await evidence(store,session,logged[1],await bodyJson(request),env));
     if(path==='/api/leaderboard'&&method==='GET')return json(await leaderboard(store,session,url.searchParams,env));
     throw new HttpError(404,'not_found');
   } catch(error) {
